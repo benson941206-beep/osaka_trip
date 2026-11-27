@@ -1,0 +1,455 @@
+{
+  "schemaVersion": 1,
+  "trip": {
+    "title": "關西漫遊之旅",
+    "subtitle": "2027 冬季行程表",
+    "locale": "zh-TW",
+    "currency": "JPY",
+    "themeColor": "#1D3557",
+    "titleImage": "kansai-title.png"
+  },
+  "flights": [
+    {
+      "type": "outbound",
+      "title": "去程航班",
+      "fromCity": "台北",
+      "toCity": "大阪",
+      "fromAirport": "桃園機場",
+      "toAirport": "關西機場",
+      "fromTerminal": "第一航廈",
+      "toTerminal": "第一航廈",
+      "departTime": "15:40",
+      "arriveTime": "19:30",
+      "airline": "亞洲航空",
+      "flightNo": "AK176",
+      "cabin": "1件托運",
+      "baggage": "25KG"
+    },
+    {
+      "type": "return",
+      "title": "回程航班",
+      "fromCity": "大阪",
+      "toCity": "台北",
+      "fromAirport": "關西機場",
+      "toAirport": "桃園機場",
+      "fromTerminal": "第一航廈",
+      "toTerminal": "第一航廈",
+      "departTime": "20:55",
+      "arriveTime": "23:15",
+      "airline": "亞洲航空",
+      "flightNo": "AK177",
+      "cabin": "1件托運",
+      "baggage": "25KG"
+    }
+  ],
+  "accommodations": [
+    {
+      "title": "住宿資訊",
+      "city": "京都住宿",
+      "hotel": "京都第一酒店",
+      "address": "京都市京都府",
+      "roomType": "雙人房 / 2 晚",
+      "checkIn": "2027-01-14T15:00",
+      "checkOut": "2027-01-16T11:00",
+      "mapUrl": "https://maps.app.goo.gl/5qT9PXQ4t6dGvEnM9"
+    },
+    {
+      "title": "住宿資訊",
+      "city": "大阪住宿",
+      "hotel": "日興-通天閣 Nikko Tsutenkaku Hotel",
+      "address": "大阪市浪速區",
+      "roomType": "雙人房 / 4 晚",
+      "checkIn": "2027-01-17T15:00",
+      "checkOut": "2027-01-20T11:00",
+      "mapUrl": "https://www.google.com/maps/place/Nikko+Tsutenkaku/@34.651008,135.5002397,18.02z/data=!3m1!5s0x6000e761bd54ec49:0x90dc48fc629e9d98!4m11!3m10!1s0x6000e76b85226a9b:0xfffb53c433bcb11!5m4!1s2027-01-14!2i2!4m1!1i2!8m2!3d34.6509753!4d135.5028671!16s%2Fg%2F11zfb9skqx?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEwNC4wIKXMDSoASAFQAw%3D%3D"
+    }
+  ],
+  "days": [
+    {
+      "date": "2027-01-14",
+      "label": "第1天",
+      "coverImage": "S__23445508.jpg",
+      "activities": [
+        {
+          "time": "19:30",
+          "title": "抵達關西國際機場",
+          "mapUrl": "https://maps.google.com/?q=關西國際機場",
+          "note": "準備出關並領取 JR Pass"
+        },
+        {
+          "time": "21:00",
+          "title": "搭乘 HARUKA 抵達京都",
+          "mapUrl": "https://maps.app.goo.gl/Xk5orMkUyPeZoVuS9",
+          "note": "轉乘計程車前往飯店 Check-in"
+        },
+        {
+          "time": "21:30",
+          "title": "飯店周圍覓食",
+          "mapUrl": "https://maps.app.goo.gl/qdaBxzLx2WKMHYCSA",
+          "note": "尋找附近的拉麵或居酒屋，早點休息"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-15",
+      "label": "第2天",
+      "coverImage": "S__23445507.jpg",
+      "activities": [
+        {
+          "time": "08:30",
+          "title": "前往金閣寺",
+          "mapUrl": "https://maps.app.goo.gl/om3fsdmmBEjM2qhc9",
+          "note": "交通｜從「清水道」搭市營 207 公車至「四條烏丸」，轉乘地鐵烏丸線至「北大路站」，再搭市營 204 或 205 公車至「金閣寺道」。約 1 小時，每人約 ¥720。"
+        },
+        {
+          "time": "09:15",
+          "title": "金閣寺",
+          "note": "趁開門不久入場，沿參觀動線欣賞金閣與池中倒影，預計停留約 40–50 分鐘。"
+        },
+        {
+          "time": "10:00",
+          "title": "清水寺",
+          "mapUrl": "https://maps.app.goo.gl/RHHse6yVzB7aePgTA",
+          "note": "交通｜兩人從烏丸站搭計程車至「清水道」，約 10 分鐘，車資約 ¥1,200–¥1,500。清晨公車班次少，搭車可省下步行時間。"
+        },
+        {
+          "time": "11:00",
+          "title": "伏見稻荷大社",
+          "mapUrl": "https://maps.app.goo.gl/MAwCLSKUkfBDub5y6",
+          "note": "交通｜從京都車站搭 JR 奈良線普通車至「稻荷站」，約 5 分鐘，每人約 ¥150。出站正對面就是大社入口；走訪千本鳥居、拍照後折返，保留體力。"
+        },
+        {
+          "time": "12:00",
+          "title": "京都車站・午餐",
+          "mapUrl": "https://maps.app.goo.gl/VAcgTkyKLYmhYcg99",
+          "note": "交通｜從金閣寺搭公車回「北大路站」，轉乘地鐵烏丸線直達「京都車站」，約 30 分鐘。建議在地下街 Porta 或伊勢丹百貨周邊用餐。"
+        },
+        {
+          "time": "14:00",
+          "title": "前往奈良",
+          "mapUrl": "https://maps.app.goo.gl/W6i1RnUmrdrVdnmd6",
+          "note": "交通｜從 JR 稻荷站搭 JR 奈良線南下前往「JR 奈良站」，約 50–60 分鐘，每人約 ¥680。稻荷站僅普通車停靠；可搭普通車至「宇治站」再轉乘大和路快速，實際班次與月台請依車站資訊確認。"
+        },
+        {
+          "time": "15:00",
+          "title": "奈良・東大寺與餵鹿",
+          "note": "抵達 JR 奈良站後，從 2 號月台搭市區黃色公車前往「東大寺大佛殿」。參觀大佛後，再到周邊悠閒餵鹿。"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-16",
+      "label": "第3天",
+      "coverImage": "S__23445509.jpg",
+      "activities": [
+        {
+          "time": "約 08:00",
+          "title": "京都集合上車",
+          "note": "依訂單確認的集合時間與地點報到，搭乘一日遊巴士前往天橋立；實際出發時間以行前通知為準。"
+        },
+        {
+          "time": "約 11:00",
+          "title": "天橋立・傘松公園",
+          "note": "搭乘行程包含的天橋立纜車或吊椅前往展望台，欣賞日本三景之一的天橋立與「飛龍觀」。"
+        },
+        {
+          "time": "約 12:30",
+          "title": "天橋立散策與午餐",
+          "note": "在天橋立周邊自由散步、拍照並安排午餐；停留時間依當日團體行程為準。"
+        },
+        {
+          "time": "約 14:00",
+          "title": "伊根舟屋・伊根灣遊船",
+          "note": "搭乘行程包含的伊根灣觀光船，從海上欣賞沿岸舟屋；可使用行程贈送的蝦條餵海鷗。"
+        },
+        {
+          "time": "約 16:00",
+          "title": "集合返回大阪",
+          "note": "依導遊通知時間返回集合點，搭乘巴士前往大阪；集合時間以當日導遊公告為準。"
+        },
+        {
+          "time": "約 19:00",
+          "title": "大阪下車",
+          "note": "於大阪下車；實際抵達時間與下車地點請以訂單及行前通知為準。以上時間為規劃估算，可能因交通與當日安排調整。"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-17",
+      "label": "第4天",
+      "coverImage": "4.jpg",
+      "activities": [
+        {
+          "time": "約 09:00",
+          "title": "大阪城公園・天守閣",
+          "note": "先逛大阪城公園，再參觀天守閣與展望台，建議預留約 2–2.5 小時；入場時間與門票請出發前確認。"
+        },
+        {
+          "time": "約 12:00",
+          "title": "大阪天滿宮",
+          "note": "前往大阪天滿宮參拜、散步，停留約 30–45 分鐘。"
+        },
+        {
+          "time": "約 12:45",
+          "title": "天神橋筋商店街・午餐",
+          "note": "到鄰近的天神橋筋商店街用餐、逛街，感受大阪在地商店街氣氛。"
+        },
+        {
+          "time": "約 15:00",
+          "title": "三井 Outlet Park 大阪門真",
+          "note": "從大阪天滿宮一帶前往門真市，逛三井 Outlet Park 大阪門真及 LaLaport 門真。可從 JR 大阪天滿宮站搭至京橋，再轉京阪電車至門真市站步行前往；車程及營業時間請依當日確認。"
+        },
+        {
+          "time": "約 18:30",
+          "title": "晚餐・返回住宿",
+          "note": "在 Outlet／LaLaport 門真用餐後返回大阪住宿，時間可依逛街狀況彈性調整。"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-18",
+      "label": "第5天",
+      "coverImage": "S__23445511.jpg",
+      "activities": [
+        {
+          "time": "約 07:00",
+          "title": "從大阪住宿出發",
+          "note": "搭乘大眾運輸前往環球影城，預留交通與入園時間；實際路線依住宿地點及當日交通確認。"
+        },
+        {
+          "time": "依開園時間",
+          "title": "日本環球影城",
+          "note": "建議提早抵達，並事先確認當日營業時間、門票及熱門設施的整理券／預約方式。"
+        },
+        {
+          "time": "園區營業時段",
+          "title": "園內午餐與遊玩",
+          "note": "依設施排隊狀況彈性安排午餐、休息與園區活動。"
+        },
+        {
+          "time": "閉園後",
+          "title": "返回大阪住宿",
+          "note": "搭乘大眾運輸返回住宿休息；離園時間依當日營業時間為準。"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-19",
+      "label": "第6天",
+      "coverImage": "S__23494658 (2).jpg",
+      "activities": [
+        {
+          "time": "約 10:00",
+          "title": "前往空庭溫泉",
+          "note": "從大阪住宿出發，搭乘 JR 大阪環狀線至「弁天町站」，再依指標經連通道前往大阪 Bay Tower。"
+        },
+        {
+          "time": "約 11:00",
+          "title": "空庭溫泉 OSAKA BAY TOWER",
+          "note": "安排泡湯、岩盤浴與館內休息，建議預留約 3 小時。出發前請確認當日營業時間、入場方式及館內規定。"
+        },
+        {
+          "time": "約 14:00",
+          "title": "弁天町周邊午餐",
+          "note": "在大阪 Bay Tower 或弁天町周邊用餐、稍作休息。"
+        },
+        {
+          "time": "約 15:30",
+          "title": "難波・道頓堀散步",
+          "note": "搭車前往難波，逛道頓堀與心齋橋一帶，沿途拍照、購物並感受大阪市區氣氛。"
+        },
+        {
+          "time": "約 19:00",
+          "title": "大阪晚餐・返回住宿",
+          "note": "在難波附近享用晚餐，之後搭車返回住宿；時間可依逛街及用餐狀況彈性調整。"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-20",
+      "label": "第7天",
+      "coverImage": "S__23453700.jpg",
+      "activities": [
+        {
+          "time": "09:00",
+          "title": "最後一個早晨",
+          "note": "收拾行李與自由活動"
+        },
+        {
+          "time": "12:30",
+          "title": "午餐與返程準備",
+          "note": "提前整理退房與機場交通"
+        },
+        {
+          "time": "18:30",
+          "title": "搭機返國",
+          "note": "準備前往機場並出發"
+        }
+      ]
+    }
+  ],
+  "foodGuide": {
+    "title": "關西推薦美食",
+    "intro": "從大阪的熱鬧街頭到京都的茶香，挑幾道經典美味，為旅程補充元氣。",
+    "note": "店家營業時間、分店資訊與候位狀況可能變動，出發前請先查看地圖確認。",
+    "items": [
+      {
+        "id": "un-no-cha-kiyomizu",
+        "icon": "🍵",
+        "location": "京都・清水寺",
+        "name": "雲ノ茶 清水三年坂店",
+        "description": "造型吸睛、具話題性的雲朵慕斯蛋糕，以及抹茶等精緻茶飲。",
+        "mapUrl": "https://maps.app.goo.gl/4x42CcyEq7BQuAXQ9",
+        "keywords": ["抹茶", "綠茶", "茶飲"]
+      },
+      {
+        "id": "itoken-sousou-kiyomizu",
+        "icon": "🍡",
+        "location": "京都・清水寺",
+        "name": "伊藤軒/SOU・SOU 清水店",
+        "description": "老舖和菓子「伊藤軒」與設計品牌「SOU・SOU」聯名，提供可愛的和菓子串、數字餅乾與花朵燒菓子。",
+        "mapUrl": "https://maps.app.goo.gl/bW44U22MqFhV57Ve8",
+        "keywords": ["和菓子", "日式甜點", "糰子", "串糰子", "餅乾", "燒菓子", "日式點心"]
+      },
+      {
+        "id": "terakoya-honpo-kiyomizu",
+        "icon": "🍢",
+        "location": "京都・清水寺",
+        "name": "寺子屋本舗 清水寺参道店",
+        "description": "昭和60年創立，提供現烤七味粉仙貝等手作米餅（約120–150日圓）。",
+        "mapUrl": "https://maps.app.goo.gl/SSsRkRvX1BamqPdD9",
+        "keywords": ["仙貝", "米果", "米餅", "日式零食", "烤米餅", "七味粉", "鹹食"]
+      },
+      {
+        "id": "starbucks-ninenzaka",
+        "icon": "☕️",
+        "location": "京都・清水寺",
+        "name": "星巴克 京都二寧坂Yasaka茶屋店",
+        "description": "全球首間設有日式町家榻榻米的星巴克。",
+        "mapUrl": "https://maps.app.goo.gl/y2yRJ4V8Aw4qRQjK8",
+        "keywords": ["咖啡", "星巴克", "咖啡廳", "咖啡店", "町家", "榻榻米"]
+      },
+      {
+        "id": "fushimi-inari-sandochaya",
+        "icon": "🍶",
+        "location": "京都・伏見稻荷大社",
+        "name": "伏見稲荷参道茶屋",
+        "description": "暖身的熱甘酒（或加入烤年糕的稻荷甘酒）以及熱騰騰的紅豆年糕湯，非常適合驅寒。",
+        "mapUrl": "https://maps.app.goo.gl/JDEzwjrr2YfdE9xn9",
+        "keywords": ["甘酒", "酒粕", "紅豆湯", "年糕", "麻糬", "熱飲", "暖身", "日式甜品"]
+      },
+      {
+        "id": "honke-daiichi-asahi",
+        "icon": "🍜",
+        "location": "京都・京都車站",
+        "name": "本家 第一旭 本店",
+        "description": "特製拉麵（醬油豚骨湯底搭配滿滿的叉燒與Q彈麵條）。冬季在寒風中來碗熱騰騰的醬油拉麵是經典體驗。",
+        "mapUrl": "https://maps.app.goo.gl/uMD6Ni92h9G68vqV9",
+        "keywords": ["ramen", "ラーメン", "豚骨", "醬油拉麵", "叉燒", "麵食"]
+      },
+      {
+        "id": "shinpuku-saikan",
+        "icon": "🍜",
+        "location": "京都・京都車站",
+        "name": "新福菜館 本店",
+        "description": "黑色的特製中華そば（秘製雞骨與豬骨熬製的濃郁深色湯頭），搭配炒飯也非常受歡迎。",
+        "mapUrl": "https://maps.app.goo.gl/tW6kdFsET8XNW2pFA",
+        "keywords": ["ramen", "ラーメン", "黑拉麵", "中華そば", "炒飯", "醬油拉麵", "麵食"]
+      },
+      {
+        "id": "katsukura-kyoto-porta",
+        "icon": "🍚",
+        "location": "京都・京都車站",
+        "name": "名代とんかつ かつくら 京都ポルタ店",
+        "description": "外酥內嫩的炸豬排定食，搭配現磨芝麻與高麗菜絲，熱呼呼的肉汁在冬日十分飽足。",
+        "mapUrl": "https://maps.app.goo.gl/mNyJjsXHhdB55NB48",
+        "keywords": ["豬排", "炸豬排", "炸物", "定食", "日式套餐", "芝麻", "高麗菜"]
+      },
+      {
+        "id": "pontoiru-kyoto-station",
+        "icon": "🍝",
+        "location": "京都・京都車站",
+        "name": "Pontoiru - Kyoto Station Building",
+        "description": "融合京都食材的和風義大利麵。",
+        "mapUrl": "https://maps.app.goo.gl/LnyuqWALT5T2DmqBA",
+        "keywords": ["義大利麵", "義式", "pasta", "西餐", "和風義大利麵"]
+      },
+      {
+        "id": "nakatanidou",
+        "icon": "🫘",
+        "location": "奈良・奈良公園",
+        "name": "中谷堂（艾草紅豆麻糬）",
+        "description": "以超高速現場「高速搗麻糬」表演聞名。剛做好的艾草紅豆麻糬外皮軟Q不黏牙，內餡甜而不膩。",
+        "mapUrl": "https://maps.app.goo.gl/zf8tJ4dspw2ZW2t69",
+        "keywords": ["麻糬", "艾草", "紅豆", "日式甜點", "糯米", "搗麻糬"]
+      },
+      {
+        "id": "daibutsu-pudding",
+        "icon": "🍮",
+        "location": "奈良・奈良公園",
+        "name": "大佛布丁本鋪",
+        "description": "奈良超人氣招牌甜點，口感極度綿密細緻。經典原味卡士達、奈良在地「大和茶」口味、以及當地酒香口味都很受歡迎。吃完後印有可愛大佛圖案的玻璃瓶還可以洗乾淨留作紀念。",
+        "mapUrl": "https://maps.app.goo.gl/spceNsqeuaLbCeRb7",
+        "keywords": ["布丁", "甜點", "奶酪", "卡士達", "大和茶", "酒味", "伴手禮"]
+      },
+      {
+        "id": "kanigen-dotonbori",
+        "icon": "🦀",
+        "location": "大阪・道頓堀",
+        "name": "かに源 道頓堀店 KANIGEN DOTONBORI",
+        "description": "參考價位：雪蟹吃到飽方案約 5,980 日圓起",
+        "mapUrl": "https://maps.app.goo.gl/FEyaJUYtvsgrDSpf6",
+        "keywords": ["螃蟹", "蟹", "蟹料理", "雪蟹", "吃到飽", "海鮮", "日式料理"]
+      },
+      {
+        "id": "kanizo-umeda",
+        "icon": "🦀",
+        "location": "大阪・梅田",
+        "name": "大阪 かに蔵 梅田店",
+        "description": "本雪蟹 8,000 円、大本雪蟹 10,000 円、帝王蟹（タラバガニ）16,000 円，全部含稅。想喝酒的話可以加購飲放題。",
+        "mapUrl": "https://maps.app.goo.gl/ewMcZLEC76cUL6rX9",
+        "keywords": ["螃蟹", "蟹", "蟹料理", "雪蟹", "帝王蟹", "塔拉巴蟹", "吃到飽", "海鮮", "飲放題"]
+      },
+      {
+        "id": "kanigin-namba",
+        "icon": "🦀",
+        "location": "大阪・難波",
+        "name": "大阪 かに銀 難波店",
+        "description": "• 鄰近難波站，提供塔拉巴蟹（帝王蟹）、本松葉蟹、紅雪蟹吃到飽，亮點是除了螃蟹與壽司，還能無限量享用頂級黑毛和牛壽喜燒與涮涮鍋，CP值極高。\n• 參考價位：約 10,000 日圓起",
+        "mapUrl": "https://maps.app.goo.gl/8WWbfBKXLnpkUqse7",
+        "keywords": ["螃蟹", "蟹", "蟹料理", "雪蟹", "松葉蟹", "帝王蟹", "吃到飽", "海鮮", "和牛", "壽喜燒", "火鍋", "壽司"]
+      },
+      {
+        "id": "ushimaru-shinsaibashi",
+        "icon": "🦀",
+        "location": "大阪・心齋橋",
+        "name": "蟹 寿司 すき焼き 神戸牛 牛丸 心斎橋",
+        "description": "提供雪蟹、大托羅（鮪魚腹肉）以及龍蝦等豪華組合的吃到飽，結合水煮蟹、螃蟹涮涮鍋與和牛料理。",
+        "mapUrl": "https://maps.app.goo.gl/1UWcbAgKAE4dSYe48",
+        "keywords": ["螃蟹", "蟹", "蟹料理", "雪蟹", "鮪魚", "龍蝦", "海鮮", "和牛", "壽司", "壽喜燒", "吃到飽"]
+      }
+    ]
+  },
+  "foodPicker": {
+    "title": "今天吃什麼？",
+    "intro": "先在推薦美食勾選想吃的店，再從清單中抽出一間。"
+  },
+  "expenseTracker": {
+    "title": "旅遊記帳",
+    "intro": "紀錄每筆支出與收入，資料只保存在這支手機的瀏覽器。",
+    "currency": "JPY",
+    "categories": ["餐飲", "交通", "住宿", "購物", "景點", "其他"]
+  },
+  "assets": {
+    "dayCoverImages": [
+      "S__23445508.jpg",
+      "S__23445507.jpg",
+      "S__23445509.jpg",
+      "4.jpg",
+      "S__23445511.jpg",
+      "S__23494658 (2).jpg",
+      "S__23453700.jpg"
+    ],
+    "titleImage": "kansai-title.png"
+  }
+}
