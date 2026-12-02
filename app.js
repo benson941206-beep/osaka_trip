@@ -8,7 +8,7 @@ const itineraryData = [
         items: [
             { time: "19:30", title: "抵達關西國際機場",mapUrl: "https://maps.google.com/?q=關西國際機場", note: "準備出關並領取 JR Pass" },
             { time: "21:00", title: "搭乘 HARUKA 抵達京都",mapUrl: "https://maps.app.goo.gl/Xk5orMkUyPeZoVuS9", note: "轉乘計程車前往飯店 Check-in" },
-            { time: "21:30", title: "飯店周圍覓食",mapUrl:"https://maps.app.goo.gl/qdaBxzLx2WKMHYCSA", note: "尋找附近的拉麵或居酒屋，早點休息" }
+            { time: "21:30", title: "飯店周圍覓食",mapUrl:"https://maps.app.goo.gl/vNE3X1jFTmurUrue6", note: "尋找附近的晚餐或消夜，早點休息" }
         ]
     },
     {
@@ -17,14 +17,14 @@ const itineraryData = [
         image: "S__23445507.jpg",
         items: [
             {
-                time: "08:30",
-                title: "前往金閣寺",
-                mapUrl:"https://maps.app.goo.gl/om3fsdmmBEjM2qhc9",
-                note: "交通｜從「清水道」搭市營 207 公車至「四條烏丸」，轉乘地鐵烏丸線至「北大路站」，再搭市營 204 或 205 公車至「金閣寺道」。約 1 小時，每人約 ¥720。"
+                time: "05:30",
+                title: "前往清水寺",
+                mapUrl:"https://maps.app.goo.gl/MeyKh5S7FjD921xu7",
+                note: "交通｜從「九条車庫前」搭市營 202 公車至「清水道」，步行約 10 分鐘。"
             },
             {
-                time: "09:15",
-                title: "金閣寺",
+                time: "07:00",
+                title: "早餐巡禮",
                 note: "趁開門不久入場，沿參觀動線欣賞金閣與池中倒影，預計停留約 40–50 分鐘。"
             },
             {
@@ -130,17 +130,6 @@ const itineraryData = [
     {
         date: "2027-01-18",
         dayLabel: "第5天",
-        image: "S__23445511.jpg",
-        items: [
-            { time: "約 07:00", title: "從大阪住宿出發", note: "搭乘大眾運輸前往環球影城，預留交通與入園時間；實際路線依住宿地點及當日交通確認。" },
-            { time: "依開園時間", title: "日本環球影城", note: "建議提早抵達，並事先確認當日營業時間、門票及熱門設施的整理券／預約方式。" },
-            { time: "園區營業時段", title: "園內午餐與遊玩", note: "依設施排隊狀況彈性安排午餐、休息與園區活動。" },
-            { time: "閉園後", title: "返回大阪住宿", note: "搭乘大眾運輸返回住宿休息；離園時間依當日營業時間為準。" }
-        ]
-    },
-    {
-        date: "2027-01-19",
-        dayLabel: "第6天",
         image: "S__23494658 (2).jpg",
         items: [
             {
@@ -168,6 +157,17 @@ const itineraryData = [
                 title: "大阪晚餐・返回住宿",
                 note: "在難波附近享用晚餐，之後搭車返回住宿；時間可依逛街及用餐狀況彈性調整。"
             }
+        ]
+    },
+    {
+        date: "2027-01-19",
+        dayLabel: "第6天",
+        image: "S__23445511.jpg",
+        items: [
+            { time: "約 07:00", title: "從大阪住宿出發", note: "搭乘大眾運輸前往環球影城，預留交通與入園時間；實際路線依住宿地點及當日交通確認。" },
+            { time: "依開園時間", title: "日本環球影城", note: "建議提早抵達，並事先確認當日營業時間、門票及熱門設施的整理券／預約方式。" },
+            { time: "園區營業時段", title: "園內午餐與遊玩", note: "依設施排隊狀況彈性安排午餐、休息與園區活動。" },
+            { time: "閉園後", title: "返回大阪住宿", note: "搭乘大眾運輸返回住宿休息；離園時間依當日營業時間為準。" }
         ]
     },
     {
@@ -487,7 +487,7 @@ class ItineraryController {
                 header.style.backgroundRepeat = 'no-repeat';
                 header.style.color = '#ffffff';
 
-                if (index === 4) {
+                if (index === 4 || index === 5) {
                     header.style.backgroundPosition = 'center 70%';
                 } else {
                     header.style.backgroundPosition = 'center';
