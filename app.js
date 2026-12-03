@@ -20,21 +20,28 @@ const itineraryData = [
                 time: "05:30",
                 title: "前往清水寺",
                 mapUrl:"https://maps.app.goo.gl/MeyKh5S7FjD921xu7",
-                note: "交通｜從「九条車庫前」搭市營 202 公車至「清水道」，步行約 10 分鐘。"
+                note: "交通｜公車:從「九条車庫前」搭市營 202/207 公車至「清水道」，步行約 10 分鐘抵達。\n 計程車:兩人從烏丸站搭計程車至「清水道」，約 10 分鐘，車資約 ¥1,200–¥1,500。清晨公車班次少，搭車可省下步行時間。"
+            },
+            {
+                time: "06:00",
+                title: "清水寺",
+                mapUrl:"https://maps.app.goo.gl/RHHse6yVzB7aePgTA",
+                note: "開園時間:06:00-18:00 \n 「弁慶鐵錫杖與鐵木屐」於本堂（清水舞台）入口處。"
             },
             {
                 time: "07:00",
-                title: "早餐巡禮",
-                note: "趁開門不久入場，沿參觀動線欣賞金閣與池中倒影，預計停留約 40–50 分鐘。"
+                title: "產寧坂、二年坂散步",
+                mapUrl:"https://maps.app.goo.gl/EiFVZVVCUpCLdGpc9",
+                note: "沿途可欣賞木造町家與八坂塔空景，慢慢閒晃到榻榻米星巴克。"
             },
             {
-                time: "10:00",
-                title: "清水寺",
-                mapUrl:"https://maps.app.goo.gl/RHHse6yVzB7aePgTA",
-                note: "交通｜兩人從烏丸站搭計程車至「清水道」，約 10 分鐘，車資約 ¥1,200–¥1,500。清晨公車班次少，搭車可省下步行時間。"
+                time: "08:00",
+                title: "榻榻米星巴克",
+                mapUrl:"https://maps.app.goo.gl/6XGykLKJyzYJjtXr9",
+                note: "營業時間:08:00-20:00 \n 排隊時先想好餐點，點餐完狂奔至2樓靠窗榻榻米區選位，記得拖鞋!!!!!"
             },
             {
-                time: "11:00",
+                time: "09:00",
                 title: "伏見稻荷大社",
                 mapUrl:"https://maps.app.goo.gl/MAwCLSKUkfBDub5y6",
                 note: "交通｜從京都車站搭 JR 奈良線普通車至「稻荷站」，約 5 分鐘，每人約 ¥150。出站正對面就是大社入口；走訪千本鳥居、拍照後折返，保留體力。"
@@ -550,7 +557,7 @@ class ItineraryController {
                     hotel: '日興-通天閣 Nikko Tsutenkaku Hotel',
                     address: '大阪市浪速區',
                     roomType: '雙人房 / 4 晚',
-                    checkIn: '1/17 15:00',
+                    checkIn: '1/16 15:00',
                     checkOut: '1/20 11:00',
                     mapUrl: 'https://www.google.com/maps/place/Nikko+Tsutenkaku/@34.651008,135.5002397,18.02z/data=!3m1!5s0x6000e761bd54ec49:0x90dc48fc629e9d98!4m11!3m10!1s0x6000e76b85226a9b:0xfffb53c433bcb11!5m4!1s2027-01-14!2i2!4m1!1i2!8m2!3d34.6509753!4d135.5028671!16s%2Fg%2F11zfb9skqx?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEwNC4wIKXMDSoASAFQAw%3D%3D'
                 })));
