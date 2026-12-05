@@ -1,200 +1,50 @@
-// 個別行程可設定 mapUrl: "Google 地圖分享連結"，未設定時不顯示地圖按鈕。
-// 模擬行程資料：依日期分組
-const itineraryData = [
-    {
-        date: "2027-01-14",
-        dayLabel: "第1天",
-        image: "S__23445508.jpg",
-        items: [
-            { time: "19:30", title: "抵達關西國際機場",mapUrl: "https://maps.google.com/?q=關西國際機場", note: "準備出關並領取 JR Pass" },
-            { time: "21:00", title: "搭乘 HARUKA 抵達京都",mapUrl: "https://maps.app.goo.gl/Xk5orMkUyPeZoVuS9", note: "轉乘計程車前往飯店 Check-in" },
-            { time: "21:30", title: "飯店周圍覓食",mapUrl:"https://maps.app.goo.gl/vNE3X1jFTmurUrue6", note: "尋找附近的晚餐或消夜，早點休息" }
-        ]
-    },
-    {
-        date: "2027-01-15",
-        dayLabel: "第2天",
-        image: "S__23445507.jpg",
-        items: [
-            {
-                time: "05:30",
-                title: "前往清水寺",
-                mapUrl:"https://maps.app.goo.gl/MeyKh5S7FjD921xu7",
-                note: "交通｜公車:從「九条車庫前」搭市營 202/207 公車至「清水道」，步行約 10 分鐘抵達。\n 計程車:兩人從烏丸站搭計程車至「清水道」，約 10 分鐘，車資約 ¥1,200–¥1,500。清晨公車班次少，搭車可省下步行時間。"
-            },
-            {
-                time: "06:00",
-                title: "清水寺",
-                mapUrl:"https://maps.app.goo.gl/RHHse6yVzB7aePgTA",
-                note: "開園時間:06:00-18:00 \n 「弁慶鐵錫杖與鐵木屐」於本堂（清水舞台）入口處。"
-            },
-            {
-                time: "07:00",
-                title: "產寧坂、二年坂散步",
-                mapUrl:"https://maps.app.goo.gl/EiFVZVVCUpCLdGpc9",
-                note: "沿途可欣賞木造町家與八坂塔空景，慢慢閒晃到榻榻米星巴克。"
-            },
-            {
-                time: "08:00",
-                title: "榻榻米星巴克",
-                mapUrl:"https://maps.app.goo.gl/6XGykLKJyzYJjtXr9",
-                note: "營業時間:08:00-20:00 \n 排隊時先想好餐點，點餐完狂奔至2樓靠窗榻榻米區選位，記得拖鞋!!!!!"
-            },
-            {
-                time: "09:00",
-                title: "伏見稻荷大社",
-                mapUrl:"https://maps.app.goo.gl/MAwCLSKUkfBDub5y6",
-                note: "交通｜從京都車站搭 JR 奈良線普通車至「稻荷站」，約 5 分鐘，每人約 ¥150。出站正對面就是大社入口；走訪千本鳥居、拍照後折返，保留體力。"
-            },
-            {
-                time: "12:00",
-                title: "京都車站・午餐",
-                mapUrl:"https://maps.app.goo.gl/VAcgTkyKLYmhYcg99",
-                note: "交通｜從金閣寺搭公車回「北大路站」，轉乘地鐵烏丸線直達「京都車站」，約 30 分鐘。建議在地下街 Porta 或伊勢丹百貨周邊用餐。"
-            },
-            {
-                time: "14:00",
-                title: "前往奈良",
-                mapUrl:"https://maps.app.goo.gl/W6i1RnUmrdrVdnmd6",
-                note: "交通｜從 JR 稻荷站搭 JR 奈良線南下前往「JR 奈良站」，約 50–60 分鐘，每人約 ¥680。稻荷站僅普通車停靠；可搭普通車至「宇治站」再轉乘大和路快速，實際班次與月台請依車站資訊確認。"
-            },
-            {
-                time: "15:00",
-                title: "奈良・東大寺與餵鹿",
-                note: "抵達 JR 奈良站後，從 2 號月台搭市區黃色公車前往「東大寺大佛殿」。參觀大佛後，再到周邊悠閒餵鹿。"
-            },
-        ]
-    },
-    {
-        date: "2027-01-16",
-        dayLabel: "第3天",
-        image: "S__23445509.jpg",
-        items: [
-            {
-                time: "約 08:00",
-                title: "京都集合上車",
-                note: "依訂單確認的集合時間與地點報到，搭乘一日遊巴士前往天橋立；實際出發時間以行前通知為準。"
-            },
-            {
-                time: "約 11:00",
-                title: "天橋立・傘松公園",
-                note: "搭乘行程包含的天橋立纜車或吊椅前往展望台，欣賞日本三景之一的天橋立與「飛龍觀」。"
-            },
-            {
-                time: "約 12:30",
-                title: "天橋立散策與午餐",
-                note: "在天橋立周邊自由散步、拍照並安排午餐；停留時間依當日團體行程為準。"
-            },
-            {
-                time: "約 14:00",
-                title: "伊根舟屋・伊根灣遊船",
-                note: "搭乘行程包含的伊根灣觀光船，從海上欣賞沿岸舟屋；可使用行程贈送的蝦條餵海鷗。"
-            },
-            {
-                time: "約 16:00",
-                title: "集合返回大阪",
-                note: "依導遊通知時間返回集合點，搭乘巴士前往大阪；集合時間以當日導遊公告為準。"
-            },
-            {
-                time: "約 19:00",
-                title: "大阪下車",
-                note: "於大阪下車；實際抵達時間與下車地點請以訂單及行前通知為準。以上時間為規劃估算，可能因交通與當日安排調整。"
-            }
-        ]
-    },
-    {
-        date: "2027-01-17",
-        dayLabel: "第4天",
-        image: "4.jpg",
-        items: [
-            {
-                time: "約 09:00",
-                title: "大阪城公園・天守閣",
-                note: "先逛大阪城公園，再參觀天守閣與展望台，建議預留約 2–2.5 小時；入場時間與門票請出發前確認。"
-            },
-            {
-                time: "約 12:00",
-                title: "大阪天滿宮",
-                note: "前往大阪天滿宮參拜、散步，停留約 30–45 分鐘。"
-            },
-            {
-                time: "約 12:45",
-                title: "天神橋筋商店街・午餐",
-                note: "到鄰近的天神橋筋商店街用餐、逛街，感受大阪在地商店街氣氛。"
-            },
-            {
-                time: "約 15:00",
-                title: "三井 Outlet Park 大阪門真",
-                note: "從大阪天滿宮一帶前往門真市，逛三井 Outlet Park 大阪門真及 LaLaport 門真。可從 JR 大阪天滿宮站搭至京橋，再轉京阪電車至門真市站步行前往；車程及營業時間請依當日確認。"
-            },
-            {
-                time: "約 18:30",
-                title: "晚餐・返回住宿",
-                note: "在 Outlet／LaLaport 門真用餐後返回大阪住宿，時間可依逛街狀況彈性調整。"
-            }
-        ]
-    },
-    {
-        date: "2027-01-18",
-        dayLabel: "第5天",
-        image: "S__23494658 (2).jpg",
-        items: [
-            {
-                time: "約 10:00",
-                title: "前往空庭溫泉",
-                note: "從大阪住宿出發，搭乘 JR 大阪環狀線至「弁天町站」，再依指標經連通道前往大阪 Bay Tower。"
-            },
-            {
-                time: "約 11:00",
-                title: "空庭溫泉 OSAKA BAY TOWER",
-                note: "安排泡湯、岩盤浴與館內休息，建議預留約 3 小時。出發前請確認當日營業時間、入場方式及館內規定。"
-            },
-            {
-                time: "約 14:00",
-                title: "弁天町周邊午餐",
-                note: "在大阪 Bay Tower 或弁天町周邊用餐、稍作休息。"
-            },
-            {
-                time: "約 15:30",
-                title: "難波・道頓堀散步",
-                note: "搭車前往難波，逛道頓堀與心齋橋一帶，沿途拍照、購物並感受大阪市區氣氛。"
-            },
-            {
-                time: "約 19:00",
-                title: "大阪晚餐・返回住宿",
-                note: "在難波附近享用晚餐，之後搭車返回住宿；時間可依逛街及用餐狀況彈性調整。"
-            }
-        ]
-    },
-    {
-        date: "2027-01-19",
-        dayLabel: "第6天",
-        image: "S__23445511.jpg",
-        items: [
-            { time: "約 07:00", title: "從大阪住宿出發", note: "搭乘大眾運輸前往環球影城，預留交通與入園時間；實際路線依住宿地點及當日交通確認。" },
-            { time: "依開園時間", title: "日本環球影城", note: "建議提早抵達，並事先確認當日營業時間、門票及熱門設施的整理券／預約方式。" },
-            { time: "園區營業時段", title: "園內午餐與遊玩", note: "依設施排隊狀況彈性安排午餐、休息與園區活動。" },
-            { time: "閉園後", title: "返回大阪住宿", note: "搭乘大眾運輸返回住宿休息；離園時間依當日營業時間為準。" }
-        ]
-    },
-    {
-        date: "2027-01-20",
-        dayLabel: "第7天",
-        image: "S__23453700.jpg",
-        items: [
-            { time: "09:00", title: "最後一個早晨", note: "收拾行李與自由活動" },
-            { time: "12:30", title: "午餐與返程準備", note: "提前整理退房與機場交通" },
-            { time: "18:30", title: "搭機返國", note: "準備前往機場並出發" }
-        ]
-    }
-];
-
 function formatDateLabel(dateString) {
     const date = new Date(dateString + "T00:00:00");
     const month = date.getMonth() + 1;
     const day = date.getDate();
     const weekday = ["日", "一", "二", "三", "四", "五", "六"][date.getDay()];
     return `${month}月${day}日（週${weekday}）`;
+}
+
+function formatAccommodationDate(dateTime) {
+    const [date, time] = dateTime.split('T');
+    const [, month, day] = date.split('-');
+    return `${Number(month)}/${Number(day)} ${time}`;
+}
+
+async function loadTripData() {
+    const response = await fetch('./kansai-trip-import.json');
+    if (!response.ok) {
+        throw new Error(`載入行程資料失敗：HTTP ${response.status}`);
+    }
+
+    const tripData = await response.json();
+    const hasValidDays = Array.isArray(tripData?.days) && tripData.days.length > 0 &&
+        tripData.days.every(day =>
+            day && typeof day.date === 'string' &&
+            typeof day.label === 'string' &&
+            typeof day.coverImage === 'string' &&
+            Array.isArray(day.activities) &&
+            day.activities.every(activity =>
+                activity && typeof activity.time === 'string' &&
+                typeof activity.title === 'string'
+            )
+        );
+    const hasValidFlights = Array.isArray(tripData?.flights) &&
+        ['outbound', 'return'].every(type =>
+            tripData.flights.some(flight => flight && flight.type === type)
+        );
+    const hasValidAccommodations = Array.isArray(tripData?.accommodations) &&
+        tripData.accommodations.every(accommodation =>
+            accommodation && typeof accommodation.checkIn === 'string' &&
+            typeof accommodation.checkOut === 'string'
+        );
+
+    if (!hasValidDays || !hasValidFlights || !hasValidAccommodations) {
+        throw new Error('行程資料格式無效，請檢查 JSON 的 days、flights 與 accommodations。');
+    }
+
+    return tripData;
 }
 
 function createInfoCard(type, title, subtitle, details, linkLabel, linkUrl) {
@@ -324,6 +174,10 @@ function createStayTicketCard({ title, city, hotel, address, roomType, checkIn, 
 }
 
 class ItineraryController {
+    constructor(tripData) {
+        this.tripData = tripData;
+    }
+
     render() {
         const container = document.getElementById('itinerary-list');
         container.innerHTML = '';
@@ -434,30 +288,29 @@ class ItineraryController {
             return card;
         };
 
-        container.appendChild(observeOnScreen(createFlightTicketCard({
-            title: '去程航班',
-            fromCity: '台北',
-            toCity: '大阪',
-            fromAirport: '桃園機場',
-            toAirport: '關西機場',
-            fromTerminal: '第一航廈',
-            toTerminal: '第一航廈',
-            departTime: '15:40',
-            arriveTime: '19:30',
-            airline: '亞洲航空',
-            flightNo: 'AK176',
-            cabin: '1件托運',
-            baggage: '25KG'
-        })));
+        const appendAccommodation = accommodation => {
+            container.appendChild(observeOnScreen(createStayTicketCard({
+                ...accommodation,
+                checkIn: formatAccommodationDate(accommodation.checkIn),
+                checkOut: formatAccommodationDate(accommodation.checkOut)
+            })));
+        };
+        const outboundFlight = this.tripData.flights.find(flight => flight.type === 'outbound');
+        const returnFlight = this.tripData.flights.find(flight => flight.type === 'return');
 
-        itineraryData.forEach((dayGroup, index) => {
+        container.appendChild(observeOnScreen(createFlightTicketCard(outboundFlight)));
+
+        this.tripData.days.forEach((dayGroup, index) => {
             const dayCard = document.createElement('div');
             const isOpen = index === 0;
             dayCard.className = `date-group ${isOpen ? 'open' : ''}`;
 
             observeOnScreen(dayCard);
 
-            const dayImage = dayGroup.image || '';
+            const dayImage = dayGroup.coverImage || '';
+            const dayAccommodations = this.tripData.accommodations.filter(accommodation =>
+                accommodation.checkIn.startsWith(`${dayGroup.date}T`)
+            );
 
             if (dayImage) {
                 dayCard.classList.add('photo-date-card');
@@ -467,12 +320,12 @@ class ItineraryController {
                 <button class="date-header" type="button" data-day-image="${dayImage}" aria-expanded="${isOpen}" aria-controls="day-events-${index}">
                     <span class="day-meta">
                         <span class="date-text">${formatDateLabel(dayGroup.date)}</span>
-                        <span class="day-index">${dayGroup.dayLabel}</span>
+                        <span class="day-index">${dayGroup.label}</span>
                     </span>
                     <span class="expand-indicator">${isOpen ? '收起' : '展開'}</span>
                 </button>
                 <div class="day-events" id="day-events-${index}">
-                    ${dayGroup.items.map(item => `
+                    ${dayGroup.activities.map(item => `
                         <div class="itinerary-card">
                             <div class="itinerary-card-heading">
                                 <div class="itinerary-card-main">
@@ -531,16 +384,7 @@ class ItineraryController {
             });
 
             if (index === 0) {
-                container.appendChild(observeOnScreen(createStayTicketCard({
-                    title: '住宿資訊',
-                    city: '京都住宿',
-                    hotel: '京都第一酒店',
-                    address: '京都市京都府',
-                    roomType: '雙人房 / 2 晚',
-                    checkIn: '1/14 15:00',
-                    checkOut: '1/16 11:00',
-                    mapUrl: 'https://maps.app.goo.gl/5qT9PXQ4t6dGvEnM9'
-                })));
+                dayAccommodations.forEach(appendAccommodation);
             }
 
             container.appendChild(dayCard);
@@ -550,35 +394,12 @@ class ItineraryController {
                 dayCard.style.setProperty('--scroll-opacity', '1');
             }
 
-            if (index === 2) {
-                container.appendChild(observeOnScreen(createStayTicketCard({
-                    title: '住宿資訊',
-                    city: '大阪住宿',
-                    hotel: '日興-通天閣 Nikko Tsutenkaku Hotel',
-                    address: '大阪市浪速區',
-                    roomType: '雙人房 / 4 晚',
-                    checkIn: '1/16 15:00',
-                    checkOut: '1/20 11:00',
-                    mapUrl: 'https://www.google.com/maps/place/Nikko+Tsutenkaku/@34.651008,135.5002397,18.02z/data=!3m1!5s0x6000e761bd54ec49:0x90dc48fc629e9d98!4m11!3m10!1s0x6000e76b85226a9b:0xfffb53c433bcb11!5m4!1s2027-01-14!2i2!4m1!1i2!8m2!3d34.6509753!4d135.5028671!16s%2Fg%2F11zfb9skqx?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEwNC4wIKXMDSoASAFQAw%3D%3D'
-                })));
+            if (index > 0) {
+                dayAccommodations.forEach(appendAccommodation);
             }
         });
 
-        container.appendChild(observeOnScreen(createFlightTicketCard({
-            title: '回程航班',
-            fromCity: '大阪',
-            toCity: '台北',
-            fromAirport: '關西機場',
-            toAirport: '桃園機場',
-            fromTerminal: '第一航廈',
-            toTerminal: '第一航廈',
-            departTime: '20:55',
-            arriveTime: '23:15',
-            airline: '亞洲航空',
-            flightNo: 'AK177',
-            cabin: '1件托運',
-            baggage: '25KG'
-        })));
+        container.appendChild(observeOnScreen(createFlightTicketCard(returnFlight)));
     }
 }
 
@@ -928,6 +749,222 @@ class ExpenseController {
     }
 }
 
+class ShoppingListRepository {
+    static getAll() {
+        const stored = localStorage.getItem('osaka-trip-shopping-list');
+        if (!stored) return [];
+
+        const items = JSON.parse(stored);
+        if (!Array.isArray(items) || items.some(item =>
+            !item || typeof item.id !== 'string' ||
+            typeof item.text !== 'string' ||
+            typeof item.completed !== 'boolean' ||
+            (item.note !== undefined && typeof item.note !== 'string')
+        )) {
+            throw new Error('購物清單資料格式無效');
+        }
+        return items;
+    }
+
+    static saveAll(items) {
+        localStorage.setItem('osaka-trip-shopping-list', JSON.stringify(items));
+    }
+}
+
+class ShoppingListController {
+    init() {
+        const toggle = document.getElementById('shopping-list-toggle');
+        const count = document.getElementById('shopping-list-count');
+        const overlay = document.getElementById('shopping-list-overlay');
+        const dialog = overlay?.querySelector('.shopping-list-dialog');
+        const closeButton = document.getElementById('shopping-list-close');
+        const form = document.getElementById('shopping-list-form');
+        const input = document.getElementById('shopping-list-input');
+        const noteInput = document.getElementById('shopping-list-note');
+        const list = document.getElementById('shopping-list-items');
+        const summary = document.getElementById('shopping-list-summary');
+        const message = document.getElementById('shopping-list-message');
+        const clearCompletedButton = document.getElementById('shopping-list-clear-completed');
+
+        if (!toggle || !count || !overlay || !dialog || !closeButton || !form || !input || !noteInput ||
+            !list || !summary || !message || !clearCompletedButton) {
+            return;
+        }
+
+        const readItems = () => {
+            try {
+                return ShoppingListRepository.getAll();
+            } catch (error) {
+                console.error('讀取購物清單失敗：', error);
+                message.textContent = '讀取購物清單失敗，請重新整理後再試。';
+                return null;
+            }
+        };
+
+        const render = () => {
+            const items = readItems();
+            if (!items) {
+                list.replaceChildren();
+                count.textContent = '!';
+                summary.textContent = '購物清單無法載入';
+                clearCompletedButton.disabled = true;
+                return;
+            }
+
+            const completedCount = items.filter(item => item.completed).length;
+            const remainingCount = items.length - completedCount;
+            count.textContent = String(remainingCount);
+            toggle.setAttribute('aria-label', `開啟購物清單，尚有 ${remainingCount} 項未完成`);
+            summary.textContent = items.length
+                ? `共 ${items.length} 項，已完成 ${completedCount} 項`
+                : '尚無項目';
+            clearCompletedButton.disabled = completedCount === 0;
+
+            list.replaceChildren(...items.map(item => {
+                const row = document.createElement('li');
+                row.className = `shopping-list-item${item.completed ? ' is-complete' : ''}`;
+
+                const checkbox = document.createElement('input');
+                checkbox.type = 'checkbox';
+                checkbox.checked = item.completed;
+                checkbox.id = `shopping-item-${item.id}`;
+                checkbox.dataset.itemId = item.id;
+                checkbox.setAttribute('aria-label', `標記「${item.text}」${item.completed ? '未完成' : '完成'}`);
+
+                const content = document.createElement('div');
+                content.className = 'shopping-list-item-content';
+
+                const label = document.createElement('label');
+                label.htmlFor = checkbox.id;
+                label.textContent = item.text;
+                content.append(label);
+
+                if (item.note) {
+                    const note = document.createElement('p');
+                    note.className = 'shopping-list-item-note';
+                    note.textContent = `備註：${item.note}`;
+                    content.append(note);
+                }
+
+                const removeButton = document.createElement('button');
+                removeButton.type = 'button';
+                removeButton.className = 'shopping-list-remove';
+                removeButton.dataset.itemId = item.id;
+                removeButton.setAttribute('aria-label', `刪除「${item.text}」`);
+                removeButton.textContent = '刪除';
+
+                row.append(checkbox, content, removeButton);
+                return row;
+            }));
+        };
+
+        const save = items => {
+            try {
+                ShoppingListRepository.saveAll(items);
+                message.textContent = '購物清單已儲存在這支裝置。';
+                render();
+                return true;
+            } catch (error) {
+                console.error('儲存購物清單失敗：', error);
+                message.textContent = '儲存失敗，請確認裝置儲存空間後再試。';
+                return false;
+            }
+        };
+
+        const close = () => {
+            overlay.hidden = true;
+            toggle.focus();
+        };
+
+        toggle.addEventListener('click', () => {
+            overlay.hidden = false;
+            message.textContent = '';
+            render();
+            input.focus();
+        });
+
+        closeButton.addEventListener('click', close);
+        overlay.addEventListener('click', event => {
+            if (event.target === overlay) close();
+        });
+        document.addEventListener('keydown', event => {
+            if (overlay.hidden) return;
+            if (event.key === 'Escape') {
+                close();
+                return;
+            }
+            if (event.key !== 'Tab') return;
+
+            const focusableElements = dialog.querySelectorAll('button:not(:disabled), input:not(:disabled), textarea:not(:disabled)');
+            const firstElement = focusableElements[0];
+            const lastElement = focusableElements[focusableElements.length - 1];
+            if (event.shiftKey && document.activeElement === firstElement) {
+                event.preventDefault();
+                lastElement.focus();
+            } else if (!event.shiftKey && document.activeElement === lastElement) {
+                event.preventDefault();
+                firstElement.focus();
+            }
+        });
+
+        form.addEventListener('submit', event => {
+            event.preventDefault();
+            const text = input.value.trim();
+            if (!text) {
+                message.textContent = '請先輸入購物項目。';
+                input.focus();
+                return;
+            }
+
+            const items = readItems();
+            if (!items) return;
+            items.push({
+                id: `${Date.now()}-${Math.random().toString(16).slice(2)}`,
+                text,
+                note: noteInput.value.trim(),
+                completed: false
+            });
+            if (save(items)) {
+                input.value = '';
+                noteInput.value = '';
+                input.focus();
+            }
+        });
+
+        list.addEventListener('change', event => {
+            if (!(event.target instanceof HTMLInputElement) || !event.target.dataset.itemId) return;
+
+            const storedItems = readItems();
+            if (!storedItems) return;
+            const items = storedItems.map(item =>
+                item.id === event.target.dataset.itemId
+                    ? { ...item, completed: event.target.checked }
+                    : item
+            );
+            save(items);
+        });
+
+        list.addEventListener('click', event => {
+            if (!(event.target instanceof Element)) return;
+            const removeButton = event.target.closest('button[data-item-id]');
+            if (!removeButton) return;
+
+            const storedItems = readItems();
+            if (!storedItems) return;
+            const items = storedItems.filter(item => item.id !== removeButton.dataset.itemId);
+            save(items);
+        });
+
+        clearCompletedButton.addEventListener('click', () => {
+            const storedItems = readItems();
+            if (!storedItems) return;
+            save(storedItems.filter(item => !item.completed));
+        });
+
+        render();
+    }
+}
+
 class CustomFoodRepository {
     static getAll() {
         try {
@@ -1265,13 +1302,27 @@ class PwaController {
 
 class TravelApp {
     start() {
-        new ItineraryController().render();
         new PageNavigationController().init();
         new FoodSearchController().init();
         new CustomFoodController().init();
         new FoodPickerController().init();
         new ExpenseController().init();
+        new ShoppingListController().init();
         new PwaController().init();
+
+        loadTripData()
+            .then(tripData => new ItineraryController(tripData).render())
+            .catch(error => {
+                console.error('載入行程資料失敗：', error);
+                const container = document.getElementById('itinerary-list');
+                if (!container) return;
+
+                const message = document.createElement('p');
+                message.className = 'itinerary-load-error';
+                message.setAttribute('role', 'alert');
+                message.textContent = '行程資料載入失敗，請確認行程資料檔案後重新整理。';
+                container.replaceChildren(message);
+            });
     }
 }
 

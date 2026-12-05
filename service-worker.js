@@ -1,22 +1,23 @@
-const CACHE_NAME = 'kansai-itinerary-v15';
+const CACHE_NAME = 'kansai-itinerary-v18';
 const APP_ASSETS = [
     './',
     './index.html',
     './styles.css',
     './app.js',
+    './kansai-trip-import.json',
     './manifest.json',
     './icon-180.png',
     './icon-192.png',
     './icon.png',
     './kyoto-night.webp',
     './kansai-title.png',
-    './S__23445507.jpg',
-    './S__23445508.jpg',
-    './S__23445509.jpg',
-    './S__23445511.jpg',
-    './S__23453700.jpg',
-    './S__23494658%20(2).jpg',
-    './4.jpg'
+    './day1.jpg',
+    './day2.jpg',
+    './day3.jpg',
+    './day4.jpg',
+    './day5.jpg',
+    './day6.jpg',
+    './day7.jpg'
 ];
 
 self.addEventListener('install', event => {

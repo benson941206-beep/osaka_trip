@@ -18,6 +18,10 @@
     <button id="screen-refresh-button" class="screen-refresh-button" type="button" aria-label="重新整理畫面" title="重新整理畫面">
         <span aria-hidden="true">↻</span>
     </button>
+    <button id="shopping-list-toggle" class="shopping-list-toggle" type="button" aria-label="開啟購物清單，尚有 0 項未完成" title="購物清單">
+        <span aria-hidden="true">🛍️</span>
+        <span id="shopping-list-count" class="shopping-list-count" aria-hidden="true">0</span>
+    </button>
     <aside id="pwa-update-banner" class="pwa-update-banner" role="status" aria-live="polite" hidden>
         <span>已有新版本可更新</span>
         <button id="pwa-update-button" type="button">立即更新</button>
@@ -302,6 +306,33 @@
             <ul id="expense-list" class="expense-list"></ul>
         </div>
     </section>
+
+    <div id="shopping-list-overlay" class="shopping-list-overlay" hidden>
+        <section class="shopping-list-dialog" role="dialog" aria-modal="true" aria-labelledby="shopping-list-title">
+            <header class="shopping-list-header">
+                <div>
+                    <p class="shopping-list-eyebrow">JAPAN SHOPPING LIST</p>
+                    <h2 id="shopping-list-title">日本購物清單</h2>
+                </div>
+                <button id="shopping-list-close" class="shopping-list-close" type="button" aria-label="關閉購物清單">×</button>
+            </header>
+            <form id="shopping-list-form" class="shopping-list-form">
+                <label for="shopping-list-input">想買什麼？</label>
+                <div class="shopping-list-fields">
+                    <input id="shopping-list-input" type="text" maxlength="100" placeholder="例如：抹茶、藥妝、伴手禮" autocomplete="off" required>
+                    <button type="submit">新增</button>
+                </div>
+                <label class="shopping-list-note-label" for="shopping-list-note">備註（選填）</label>
+                <textarea id="shopping-list-note" class="shopping-list-note" rows="2" maxlength="160" placeholder="例如：幫媽媽代購、朋友指定口味"></textarea>
+            </form>
+            <div class="shopping-list-summary">
+                <p id="shopping-list-summary">尚無項目</p>
+                <button id="shopping-list-clear-completed" type="button" disabled>清除已完成</button>
+            </div>
+            <ul id="shopping-list-items" class="shopping-list-items"></ul>
+            <p id="shopping-list-message" class="shopping-list-message" role="status" aria-live="polite">清單只會儲存在這支裝置的瀏覽器。</p>
+        </section>
+    </div>
 
     <nav class="page-navigation" aria-label="主要頁面">
         <button class="page-tab is-active" type="button" data-page="itinerary-page" aria-current="page">

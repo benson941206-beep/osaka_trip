@@ -98,6 +98,266 @@ body {
     -webkit-tap-highlight-color: transparent;
 }
 
+.shopping-list-toggle {
+    position: fixed;
+    z-index: 300;
+    right: 12px;
+    bottom: calc(142px + env(safe-area-inset-bottom));
+    display: grid;
+    width: 52px;
+    height: 52px;
+    place-items: center;
+    border: 1px solid rgba(29, 53, 87, 0.18);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.97);
+    color: var(--deep-color);
+    box-shadow: 0 8px 20px rgba(18, 50, 70, 0.22);
+    font-size: 1.45rem;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.shopping-list-toggle:active {
+    transform: scale(0.94);
+}
+
+.shopping-list-toggle:focus-visible,
+.shopping-list-close:focus-visible,
+.shopping-list-form button:focus-visible,
+.shopping-list-summary button:focus-visible,
+.shopping-list-remove:focus-visible {
+    outline: 3px solid var(--primary-color);
+    outline-offset: 3px;
+}
+
+.shopping-list-count {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    display: grid;
+    min-width: 22px;
+    height: 22px;
+    place-items: center;
+    padding: 0 5px;
+    border: 2px solid #fff;
+    border-radius: 999px;
+    background: #d65b48;
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.shopping-list-overlay {
+    position: fixed;
+    z-index: 600;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    background: rgba(12, 27, 44, 0.62);
+}
+
+.shopping-list-overlay[hidden] {
+    display: none;
+}
+
+.shopping-list-dialog {
+    width: min(100%, 480px);
+    max-height: min(720px, calc(100vh - 32px));
+    overflow: auto;
+    padding: 22px;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 20px;
+    background: var(--card-bg);
+    color: var(--deep-color);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.3);
+}
+
+.shopping-list-header,
+.shopping-list-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.shopping-list-eyebrow {
+    color: var(--text-muted);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+}
+
+.shopping-list-header h2 {
+    margin-top: 2px;
+    font-family: "Noto Serif TC", serif;
+    font-size: 1.45rem;
+}
+
+.shopping-list-close {
+    display: grid;
+    width: 40px;
+    height: 40px;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: #e5eef5;
+    color: var(--deep-color);
+    font: inherit;
+    font-size: 1.7rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.shopping-list-form {
+    margin-top: 18px;
+}
+
+.shopping-list-form label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.86rem;
+    font-weight: 700;
+}
+
+.shopping-list-note-label {
+    margin-top: 10px;
+}
+
+.shopping-list-fields {
+    display: flex;
+    gap: 8px;
+}
+
+.shopping-list-fields input {
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    padding: 9px 12px;
+    border: 1px solid rgba(29, 53, 87, 0.2);
+    border-radius: 11px;
+    background: #fff;
+    color: var(--deep-color);
+    font: inherit;
+}
+
+.shopping-list-note {
+    width: 100%;
+    min-height: 60px;
+    padding: 9px 12px;
+    resize: vertical;
+    border: 1px solid rgba(29, 53, 87, 0.2);
+    border-radius: 11px;
+    background: #fff;
+    color: var(--deep-color);
+    font: inherit;
+}
+
+.shopping-list-fields input:focus-visible,
+.shopping-list-note:focus-visible {
+    outline: 3px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+.shopping-list-fields button,
+.shopping-list-summary button,
+.shopping-list-remove {
+    min-height: 40px;
+    flex: 0 0 auto;
+    padding: 7px 12px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--deep-color);
+    color: #fff;
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.shopping-list-summary {
+    margin: 18px 0 8px;
+}
+
+.shopping-list-summary p {
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+.shopping-list-summary button {
+    min-height: 34px;
+    padding: 5px 9px;
+    background: #e5eef5;
+    color: var(--deep-color);
+}
+
+.shopping-list-summary button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.shopping-list-items {
+    display: grid;
+    gap: 8px;
+    list-style: none;
+}
+
+.shopping-list-item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 8px 10px;
+    border: 1px solid rgba(29, 53, 87, 0.12);
+    border-radius: 12px;
+    background: #fff;
+}
+
+.shopping-list-item input {
+    width: 19px;
+    height: 19px;
+    accent-color: var(--deep-color);
+}
+
+.shopping-list-item-content {
+    min-width: 0;
+}
+
+.shopping-list-item-content label {
+    overflow-wrap: anywhere;
+    font-size: 0.92rem;
+}
+
+.shopping-list-item-note {
+    margin-top: 2px;
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    overflow-wrap: anywhere;
+}
+
+.shopping-list-item.is-complete .shopping-list-item-content label {
+    color: #71808e;
+    text-decoration: line-through;
+}
+
+.shopping-list-remove {
+    min-height: 34px;
+    padding: 5px 9px;
+    background: #f3e7e5;
+    color: #8c382e;
+}
+
+.shopping-list-message {
+    min-height: 1.5em;
+    margin-top: 10px;
+    color: var(--text-muted);
+    font-size: 0.78rem;
+}
+
 .screen-refresh-button:active {
     transform: scale(0.94);
 }
@@ -185,6 +445,15 @@ body {
     display: flex;
     flex-direction: column;
     gap: 20px;
+}
+
+.itinerary-load-error {
+    padding: 16px;
+    border: 1px solid rgba(140, 56, 46, 0.25);
+    border-radius: 12px;
+    background: #f3e7e5;
+    color: #8c382e;
+    text-align: center;
 }
 
 .page-panel[hidden] {
@@ -885,7 +1154,7 @@ body {
 
 .date-group.photo-date-card {
     min-height: 200px;
-    background-image: url('S__23445508.jpg');
+    background-image: url('day1.jpg');
     background-size: cover;
     background-position: 5% 10%;
     background-repeat: no-repeat;

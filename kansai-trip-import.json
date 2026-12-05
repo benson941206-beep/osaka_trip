@@ -59,7 +59,7 @@
       "hotel": "日興-通天閣 Nikko Tsutenkaku Hotel",
       "address": "大阪市浪速區",
       "roomType": "雙人房 / 4 晚",
-      "checkIn": "2027-01-17T15:00",
+      "checkIn": "2027-01-16T15:00",
       "checkOut": "2027-01-20T11:00",
       "mapUrl": "https://www.google.com/maps/place/Nikko+Tsutenkaku/@34.651008,135.5002397,18.02z/data=!3m1!5s0x6000e761bd54ec49:0x90dc48fc629e9d98!4m11!3m10!1s0x6000e76b85226a9b:0xfffb53c433bcb11!5m4!1s2027-01-14!2i2!4m1!1i2!8m2!3d34.6509753!4d135.5028671!16s%2Fg%2F11zfb9skqx?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEwNC4wIKXMDSoASAFQAw%3D%3D"
     }
@@ -68,7 +68,7 @@
     {
       "date": "2027-01-14",
       "label": "第1天",
-      "coverImage": "S__23445508.jpg",
+      "coverImage": "day1.jpg",
       "activities": [
         {
           "time": "19:30",
@@ -85,35 +85,42 @@
         {
           "time": "21:30",
           "title": "飯店周圍覓食",
-          "mapUrl": "https://maps.app.goo.gl/qdaBxzLx2WKMHYCSA",
-          "note": "尋找附近的拉麵或居酒屋，早點休息"
+          "mapUrl": "https://maps.app.goo.gl/vNE3X1jFTmurUrue6",
+          "note": "尋找附近的晚餐或消夜，早點休息"
         }
       ]
     },
     {
       "date": "2027-01-15",
       "label": "第2天",
-      "coverImage": "S__23445507.jpg",
+      "coverImage": "day2.jpg",
       "activities": [
         {
-          "time": "08:30",
-          "title": "前往金閣寺",
-          "mapUrl": "https://maps.app.goo.gl/om3fsdmmBEjM2qhc9",
-          "note": "交通｜從「清水道」搭市營 207 公車至「四條烏丸」，轉乘地鐵烏丸線至「北大路站」，再搭市營 204 或 205 公車至「金閣寺道」。約 1 小時，每人約 ¥720。"
+          "time": "05:30",
+          "title": "前往清水寺",
+          "mapUrl": "https://maps.app.goo.gl/MeyKh5S7FjD921xu7",
+          "note": "交通｜公車:從「九条車庫前」搭市營 202/207 公車至「清水道」，步行約 10 分鐘抵達。\n 計程車:兩人從烏丸站搭計程車至「清水道」，約 10 分鐘，車資約 ¥1,200–¥1,500。清晨公車班次少，搭車可省下步行時間。"
         },
         {
-          "time": "09:15",
-          "title": "金閣寺",
-          "note": "趁開門不久入場，沿參觀動線欣賞金閣與池中倒影，預計停留約 40–50 分鐘。"
-        },
-        {
-          "time": "10:00",
+          "time": "06:00",
           "title": "清水寺",
           "mapUrl": "https://maps.app.goo.gl/RHHse6yVzB7aePgTA",
-          "note": "交通｜兩人從烏丸站搭計程車至「清水道」，約 10 分鐘，車資約 ¥1,200–¥1,500。清晨公車班次少，搭車可省下步行時間。"
+          "note": "開園時間:06:00-18:00 \n 「弁慶鐵錫杖與鐵木屐」於本堂（清水舞台）入口處。"
         },
         {
-          "time": "11:00",
+          "time": "07:00",
+          "title": "產寧坂、二年坂散步",
+          "mapUrl": "https://maps.app.goo.gl/EiFVZVVCUpCLdGpc9",
+          "note": "沿途可欣賞木造町家與八坂塔空景，慢慢閒晃到榻榻米星巴克。"
+        },
+        {
+          "time": "08:00",
+          "title": "榻榻米星巴克",
+          "mapUrl": "https://maps.app.goo.gl/6XGykLKJyzYJjtXr9",
+          "note": "營業時間:08:00-20:00 \n 排隊時先想好餐點，點餐完狂奔至2樓靠窗榻榻米區選位，記得拖鞋!!!!!"
+        },
+        {
+          "time": "09:00",
           "title": "伏見稻荷大社",
           "mapUrl": "https://maps.app.goo.gl/MAwCLSKUkfBDub5y6",
           "note": "交通｜從京都車站搭 JR 奈良線普通車至「稻荷站」，約 5 分鐘，每人約 ¥150。出站正對面就是大社入口；走訪千本鳥居、拍照後折返，保留體力。"
@@ -140,7 +147,7 @@
     {
       "date": "2027-01-16",
       "label": "第3天",
-      "coverImage": "S__23445509.jpg",
+      "coverImage": "day3.jpg",
       "activities": [
         {
           "time": "約 08:00",
@@ -177,7 +184,7 @@
     {
       "date": "2027-01-17",
       "label": "第4天",
-      "coverImage": "4.jpg",
+      "coverImage": "day4.jpg",
       "activities": [
         {
           "time": "約 09:00",
@@ -209,7 +216,7 @@
     {
       "date": "2027-01-18",
       "label": "第5天",
-      "coverImage": "S__23494658 (2).jpg",
+      "coverImage": "day5.jpg",
       "activities": [
         {
           "time": "約 10:00",
@@ -241,7 +248,7 @@
     {
       "date": "2027-01-19",
       "label": "第6天",
-      "coverImage": "S__23445511.jpg",
+      "coverImage": "day6.jpg",
       "activities": [
         {
           "time": "約 07:00",
@@ -268,7 +275,7 @@
     {
       "date": "2027-01-20",
       "label": "第7天",
-      "coverImage": "S__23453700.jpg",
+      "coverImage": "day7.jpg",
       "activities": [
         {
           "time": "09:00",
@@ -442,13 +449,13 @@
   },
   "assets": {
     "dayCoverImages": [
-      "S__23445508.jpg",
-      "S__23445507.jpg",
-      "S__23445509.jpg",
-      "4.jpg",
-      "S__23445511.jpg",
-      "S__23494658 (2).jpg",
-      "S__23453700.jpg"
+      "day1.jpg",
+      "day2.jpg",
+      "day3.jpg",
+      "day4.jpg",
+      "day5.jpg",
+      "day6.jpg",
+      "day7.jpg"
     ],
     "titleImage": "kansai-title.png"
   }
