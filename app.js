@@ -759,7 +759,9 @@ class ShoppingListRepository {
             !item || typeof item.id !== 'string' ||
             typeof item.text !== 'string' ||
             typeof item.completed !== 'boolean' ||
-            (item.note !== undefined && typeof item.note !== 'string')
+            (item.note !== undefined && typeof item.note !== 'string') ||
+            (item.photo !== undefined &&
+                (typeof item.photo !== 'string' || !item.photo.startsWith('data:image/')))
         )) {
             throw new Error('購物清單資料格式無效');
         }
@@ -769,6 +771,44 @@ class ShoppingListRepository {
     static saveAll(items) {
         localStorage.setItem('osaka-trip-shopping-list', JSON.stringify(items));
     }
+}
+
+function compressShoppingPhoto(file) {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(reader.error || new Error('無法讀取照片檔案。'));
+        reader.onload = () => {
+            if (typeof reader.result !== 'string') {
+                reject(new Error('照片檔案格式無法讀取。'));
+                return;
+            }
+
+            const image = new Image();
+            image.onerror = () => reject(new Error('無法解析這張照片。'));
+            image.onload = () => {
+                try {
+                    const maxDimension = 1280;
+                    const scale = Math.min(1, maxDimension / Math.max(image.naturalWidth, image.naturalHeight));
+                    const canvas = document.createElement('canvas');
+                    canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+                    canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+
+                    const context = canvas.getContext('2d');
+                    if (!context) {
+                        reject(new Error('無法處理照片，請換一張照片再試。'));
+                        return;
+                    }
+
+                    context.drawImage(image, 0, 0, canvas.width, canvas.height);
+                    resolve(canvas.toDataURL('image/jpeg', 0.8));
+                } catch (error) {
+                    reject(error);
+                }
+            };
+            image.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+    });
 }
 
 class ShoppingListController {
@@ -781,15 +821,26 @@ class ShoppingListController {
         const form = document.getElementById('shopping-list-form');
         const input = document.getElementById('shopping-list-input');
         const noteInput = document.getElementById('shopping-list-note');
+        const photoInput = document.getElementById('shopping-list-photo-input');
         const list = document.getElementById('shopping-list-items');
         const summary = document.getElementById('shopping-list-summary');
         const message = document.getElementById('shopping-list-message');
         const clearCompletedButton = document.getElementById('shopping-list-clear-completed');
+        const photoOverlay = document.getElementById('shopping-list-photo-overlay');
+        const photoDialog = photoOverlay?.querySelector('.shopping-list-photo-dialog');
+        const photoTitle = document.getElementById('shopping-list-photo-title');
+        const photoImage = document.getElementById('shopping-list-photo-image');
+        const photoCloseButton = document.getElementById('shopping-list-photo-close');
 
         if (!toggle || !count || !overlay || !dialog || !closeButton || !form || !input || !noteInput ||
-            !list || !summary || !message || !clearCompletedButton) {
+            !photoInput ||
+            !list || !summary || !message || !clearCompletedButton || !photoOverlay || !photoDialog ||
+            !photoTitle || !photoImage || !photoCloseButton) {
             return;
         }
+
+        let pendingPhotoItemId = null;
+        let activePhotoButton = null;
 
         const readItems = () => {
             try {
@@ -822,7 +873,7 @@ class ShoppingListController {
 
             list.replaceChildren(...items.map(item => {
                 const row = document.createElement('li');
-                row.className = `shopping-list-item${item.completed ? ' is-complete' : ''}`;
+                row.className = `shopping-list-item${item.completed ? ' is-complete' : ''}${item.photo ? ' has-photo' : ''}`;
 
                 const checkbox = document.createElement('input');
                 checkbox.type = 'checkbox';
@@ -853,7 +904,14 @@ class ShoppingListController {
                 removeButton.setAttribute('aria-label', `刪除「${item.text}」`);
                 removeButton.textContent = '刪除';
 
-                row.append(checkbox, content, removeButton);
+                const photoButton = document.createElement('button');
+                photoButton.type = 'button';
+                photoButton.className = item.photo ? 'shopping-list-photo-view' : 'shopping-list-photo-add';
+                photoButton.dataset.itemId = item.id;
+                photoButton.dataset.photoAction = item.photo ? 'view' : 'add';
+                photoButton.setAttribute('aria-label', `${item.photo ? '查看' : '加入'}「${item.text}」的照片`);
+                photoButton.textContent = item.photo ? '看照片' : '加照片';
+                row.append(checkbox, content, photoButton, removeButton);
                 return row;
             }));
         };
@@ -875,6 +933,20 @@ class ShoppingListController {
             overlay.hidden = true;
             toggle.focus();
         };
+        const closePhoto = () => {
+            photoOverlay.hidden = true;
+            photoImage.removeAttribute('src');
+            if (activePhotoButton?.isConnected) activePhotoButton.focus();
+            activePhotoButton = null;
+        };
+        const openPhoto = (item, button) => {
+            photoTitle.textContent = item.text;
+            photoImage.src = item.photo;
+            photoImage.alt = `${item.text}的照片`;
+            activePhotoButton = button;
+            photoOverlay.hidden = false;
+            photoCloseButton.focus();
+        };
 
         toggle.addEventListener('click', () => {
             overlay.hidden = false;
@@ -887,15 +959,37 @@ class ShoppingListController {
         overlay.addEventListener('click', event => {
             if (event.target === overlay) close();
         });
+        photoCloseButton.addEventListener('click', closePhoto);
+        photoOverlay.addEventListener('click', event => {
+            if (event.target === photoOverlay) closePhoto();
+        });
         document.addEventListener('keydown', event => {
-            if (overlay.hidden) return;
             if (event.key === 'Escape') {
-                close();
+                if (!photoOverlay.hidden) {
+                    closePhoto();
+                } else if (!overlay.hidden) {
+                    close();
+                }
                 return;
             }
             if (event.key !== 'Tab') return;
 
-            const focusableElements = dialog.querySelectorAll('button:not(:disabled), input:not(:disabled), textarea:not(:disabled)');
+            if (!photoOverlay.hidden) {
+                const photoFocusableElements = photoDialog.querySelectorAll('button:not(:disabled)');
+                const firstPhotoElement = photoFocusableElements[0];
+                const lastPhotoElement = photoFocusableElements[photoFocusableElements.length - 1];
+                if (event.shiftKey && document.activeElement === firstPhotoElement) {
+                    event.preventDefault();
+                    lastPhotoElement.focus();
+                } else if (!event.shiftKey && document.activeElement === lastPhotoElement) {
+                    event.preventDefault();
+                    firstPhotoElement.focus();
+                }
+                return;
+            }
+            if (overlay.hidden) return;
+
+            const focusableElements = dialog.querySelectorAll('button:not(:disabled), input:not(:disabled):not([hidden]), textarea:not(:disabled)');
             const firstElement = focusableElements[0];
             const lastElement = focusableElements[focusableElements.length - 1];
             if (event.shiftKey && document.activeElement === firstElement) {
@@ -904,6 +998,42 @@ class ShoppingListController {
             } else if (!event.shiftKey && document.activeElement === lastElement) {
                 event.preventDefault();
                 firstElement.focus();
+            }
+        });
+
+        photoInput.addEventListener('change', async () => {
+            const file = photoInput.files?.[0];
+            const itemId = pendingPhotoItemId;
+            pendingPhotoItemId = null;
+            if (!file || !itemId) return;
+            if (!file.type.startsWith('image/')) {
+                message.textContent = '請選擇圖片檔案。';
+                photoInput.value = '';
+                return;
+            }
+            if (file.size > 10 * 1024 * 1024) {
+                message.textContent = '照片大小不能超過 10 MB。';
+                photoInput.value = '';
+                return;
+            }
+
+            try {
+                const photo = await compressShoppingPhoto(file);
+                const storedItems = readItems();
+                if (!storedItems) return;
+                if (!storedItems.some(item => item.id === itemId)) {
+                    message.textContent = '找不到要加入照片的購物項目，請重新整理後再試。';
+                    return;
+                }
+                const items = storedItems.map(item =>
+                    item.id === itemId ? { ...item, photo } : item
+                );
+                if (save(items)) message.textContent = '照片已加入購物項目。';
+            } catch (error) {
+                console.error('匯入購物清單照片失敗：', error);
+                message.textContent = error instanceof Error ? error.message : '照片匯入失敗，請換一張照片再試。';
+            } finally {
+                photoInput.value = '';
             }
         });
 
@@ -946,7 +1076,22 @@ class ShoppingListController {
 
         list.addEventListener('click', event => {
             if (!(event.target instanceof Element)) return;
-            const removeButton = event.target.closest('button[data-item-id]');
+            const photoButton = event.target.closest('button[data-photo-action][data-item-id]');
+            if (photoButton) {
+                const items = readItems();
+                if (!items) return;
+                const item = items.find(storedItem => storedItem.id === photoButton.dataset.itemId);
+                if (!item) return;
+                if (item.photo) {
+                    openPhoto(item, photoButton);
+                } else {
+                    pendingPhotoItemId = item.id;
+                    photoInput.click();
+                }
+                return;
+            }
+
+            const removeButton = event.target.closest('button.shopping-list-remove[data-item-id]');
             if (!removeButton) return;
 
             const storedItems = readItems();

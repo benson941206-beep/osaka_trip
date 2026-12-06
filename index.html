@@ -325,12 +325,25 @@
                 <label class="shopping-list-note-label" for="shopping-list-note">備註（選填）</label>
                 <textarea id="shopping-list-note" class="shopping-list-note" rows="2" maxlength="160" placeholder="例如：幫媽媽代購、朋友指定口味"></textarea>
             </form>
+            <input id="shopping-list-photo-input" type="file" accept="image/*" hidden>
             <div class="shopping-list-summary">
                 <p id="shopping-list-summary">尚無項目</p>
                 <button id="shopping-list-clear-completed" type="button" disabled>清除已完成</button>
             </div>
             <ul id="shopping-list-items" class="shopping-list-items"></ul>
             <p id="shopping-list-message" class="shopping-list-message" role="status" aria-live="polite">清單只會儲存在這支裝置的瀏覽器。</p>
+        </section>
+    </div>
+    <div id="shopping-list-photo-overlay" class="shopping-list-photo-overlay" hidden>
+        <section class="shopping-list-photo-dialog" role="dialog" aria-modal="true" aria-labelledby="shopping-list-photo-title">
+            <header class="shopping-list-header">
+                <div>
+                    <p class="shopping-list-eyebrow">SHOPPING ITEM PHOTO</p>
+                    <h2 id="shopping-list-photo-title">購物項目照片</h2>
+                </div>
+                <button id="shopping-list-photo-close" class="shopping-list-close" type="button" aria-label="關閉照片">×</button>
+            </header>
+            <img id="shopping-list-photo-image" class="shopping-list-photo-image" alt="">
         </section>
     </div>
 

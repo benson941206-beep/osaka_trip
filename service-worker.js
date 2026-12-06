@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kansai-itinerary-v18';
+const CACHE_NAME = 'kansai-itinerary-v19';
 const APP_ASSETS = [
     './',
     './index.html',
