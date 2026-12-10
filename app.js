@@ -446,12 +446,14 @@ class FoodSearchController {
     init() {
         const searchInput = document.getElementById('food-search-input');
         const status = document.getElementById('food-search-status');
+        const regionTabs = Array.from(document.querySelectorAll('.food-region-tab'));
 
         if (!searchInput || !status) {
             return;
         }
 
-        searchInput.addEventListener('input', () => {
+        let selectedCity = 'all';
+        const applyFilters = () => {
             const keyword = searchInput.value.trim().toLocaleLowerCase();
             const searchTerms = keyword.includes('螃蟹')
                 ? [keyword, '蟹', 'かに', 'カニ', 'crab']
@@ -460,8 +462,13 @@ class FoodSearchController {
             const cards = Array.from(document.querySelectorAll('#food-page .food-card'));
 
             cards.forEach(card => {
+                const city = card.dataset.city ||
+                    getFoodCity(card.querySelector('.food-location')?.textContent, card.querySelector('h3')?.textContent);
+                card.dataset.city = city;
                 const cardText = `${card.textContent} ${card.dataset.search || ''}`.toLocaleLowerCase();
-                const matches = searchTerms.some(term => cardText.includes(term));
+                const matchesCity = selectedCity === 'all' || city === selectedCity;
+                const matchesSearch = searchTerms.some(term => cardText.includes(term));
+                const matches = matchesCity && matchesSearch;
                 card.hidden = !matches;
                 if (matches) {
                     visibleCount += 1;
@@ -473,8 +480,32 @@ class FoodSearchController {
                     ? `找到 ${visibleCount} 間推薦`
                     : '找不到相關推薦，請試試其他關鍵字。'
                 : '';
+        };
+
+        regionTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                selectedCity = tab.dataset.foodCity || 'all';
+                regionTabs.forEach(regionTab => {
+                    const isActive = regionTab === tab;
+                    regionTab.classList.toggle('is-active', isActive);
+                    regionTab.setAttribute('aria-pressed', String(isActive));
+                });
+                applyFilters();
+            });
         });
+
+        searchInput.addEventListener('input', applyFilters);
+        window.refreshFoodRegions = applyFilters;
+        applyFilters();
     }
+}
+
+function getFoodCity(location, name = '') {
+    const text = `${location || ''} ${name}`.toLocaleLowerCase();
+    if (text.includes('大阪') || text.includes('osaka')) return 'osaka';
+    if (text.includes('京都') || text.includes('kyoto')) return 'kyoto';
+    if (text.includes('奈良') || text.includes('nara')) return 'nara';
+    return '';
 }
 
 class FoodPickerController {
@@ -1203,6 +1234,7 @@ function createCustomFoodCard(food) {
     const card = document.createElement('article');
     card.className = 'food-card custom-food-card';
     card.dataset.search = `自訂推薦 google maps ${food.location || ''} ${food.description || ''}`;
+    card.dataset.city = getFoodCity(food.location, food.name);
 
     const icon = document.createElement('div');
     icon.className = 'food-icon';
@@ -1246,20 +1278,124 @@ function createCustomFoodCard(food) {
     return card;
 }
 
+function renderFoodGuideItems(foodGuide) {
+    const foodList = document.querySelector('#food-page .food-list');
+    if (!foodList || !Array.isArray(foodGuide?.items)) return;
+
+    const existingMapUrls = new Set(
+        Array.from(foodList.querySelectorAll('.food-map-link'), link => link.href)
+    );
+
+    foodGuide.items.forEach(food => {
+        if (!food || typeof food.name !== 'string' || typeof food.mapUrl !== 'string') return;
+
+        const mapUrl = new URL(food.mapUrl, document.baseURI).href;
+        if (existingMapUrls.has(mapUrl)) return;
+        existingMapUrls.add(mapUrl);
+
+        const card = document.createElement('article');
+        card.className = 'food-card';
+        card.dataset.search = Array.isArray(food.keywords) ? food.keywords.join(' ') : '';
+        card.dataset.city = getFoodCity(food.location, food.name);
+
+        const icon = document.createElement('div');
+        icon.className = 'food-icon';
+        icon.setAttribute('aria-hidden', 'true');
+        icon.textContent = food.icon || '🍽️';
+
+        const content = document.createElement('div');
+        content.className = 'food-card-content';
+        const location = document.createElement('p');
+        location.className = 'food-location';
+        location.textContent = food.location || '關西';
+        const title = document.createElement('h3');
+        title.textContent = food.name;
+        const description = document.createElement('p');
+        description.textContent = food.description || 'Google 地圖推薦店家。';
+        const mapLink = document.createElement('a');
+        mapLink.className = 'food-map-link';
+        mapLink.href = mapUrl;
+        mapLink.target = '_blank';
+        mapLink.rel = 'noopener noreferrer';
+        mapLink.append(document.createTextNode('查看地圖 '));
+        const arrow = document.createElement('span');
+        arrow.setAttribute('aria-hidden', 'true');
+        arrow.textContent = '↗';
+        mapLink.append(arrow);
+
+        content.append(location, title, description, mapLink);
+        card.append(icon, content);
+        foodList.append(card);
+    });
+
+    window.refreshFoodSelections?.();
+    window.refreshFoodRegions?.();
+}
+
 class CustomFoodController {
     init() {
         const foodList = document.querySelector('#food-page .food-list');
         const form = document.getElementById('add-food-form');
+        const toggleButton = document.getElementById('toggle-add-food');
+        const overlay = document.getElementById('add-food-overlay');
+        const dialog = overlay?.querySelector('.food-add-dialog');
+        const closeButton = document.getElementById('close-add-food');
         const linkInput = document.getElementById('add-food-link');
         const detectButton = document.getElementById('detect-food-link');
         const nameInput = document.getElementById('add-food-name');
         const locationInput = document.getElementById('add-food-location');
         const descriptionInput = document.getElementById('add-food-description');
         const status = document.getElementById('add-food-status');
-        if (!foodList || !form || !linkInput || !detectButton ||
+        const successStatus = document.getElementById('add-food-success');
+        if (!foodList || !form || !toggleButton || !overlay || !dialog || !closeButton ||
+            !linkInput || !detectButton ||
             !nameInput || !locationInput || !descriptionInput || !status) return;
 
         CustomFoodRepository.getAll().forEach(food => foodList.append(createCustomFoodCard(food)));
+        window.refreshFoodRegions?.();
+
+        const closeModal = () => {
+            overlay.hidden = true;
+            toggleButton.setAttribute('aria-expanded', 'false');
+            toggleButton.setAttribute('aria-label', '新增 Google Maps 推薦');
+            toggleButton.textContent = '+';
+            toggleButton.focus();
+        };
+
+        const openModal = () => {
+            overlay.hidden = false;
+            toggleButton.setAttribute('aria-expanded', 'true');
+            status.textContent = '';
+            if (successStatus) successStatus.textContent = '';
+            linkInput.focus();
+        };
+
+        toggleButton.addEventListener('click', openModal);
+        closeButton.addEventListener('click', closeModal);
+        overlay.addEventListener('click', event => {
+            if (event.target === overlay) closeModal();
+        });
+        document.addEventListener('keydown', event => {
+            if (overlay.hidden) return;
+            if (event.key === 'Escape') {
+                closeModal();
+                return;
+            }
+            if (event.key !== 'Tab') return;
+
+            const focusableElements = dialog.querySelectorAll(
+                'button:not(:disabled), input:not(:disabled), textarea:not(:disabled)'
+            );
+            const firstElement = focusableElements[0];
+            const lastElement = focusableElements[focusableElements.length - 1];
+            if (event.shiftKey && document.activeElement === firstElement) {
+                event.preventDefault();
+                lastElement.focus();
+            } else if (!event.shiftKey && document.activeElement === lastElement) {
+                event.preventDefault();
+                firstElement.focus();
+            }
+        });
 
         detectButton.addEventListener('click', async () => {
             const url = linkInput.value.trim();
@@ -1308,11 +1444,15 @@ class CustomFoodController {
             CustomFoodRepository.saveAll(foods);
             foodList.append(createCustomFoodCard(food));
             window.refreshFoodSelections?.();
+            window.refreshFoodRegions?.();
             linkInput.value = '';
             nameInput.value = '';
             locationInput.value = '';
             descriptionInput.value = '';
-            status.textContent = `已新增「${name}」，也可以加入抽選。`;
+            const message = `已新增「${name}」，也可以加入抽選。`;
+            status.textContent = '';
+            if (successStatus) successStatus.textContent = message;
+            closeModal();
         });
     }
 }
@@ -1456,7 +1596,10 @@ class TravelApp {
         new PwaController().init();
 
         loadTripData()
-            .then(tripData => new ItineraryController(tripData).render())
+            .then(tripData => {
+                new ItineraryController(tripData).render();
+                renderFoodGuideItems(tripData.foodGuide);
+            })
             .catch(error => {
                 console.error('載入行程資料失敗：', error);
                 const container = document.getElementById('itinerary-list');

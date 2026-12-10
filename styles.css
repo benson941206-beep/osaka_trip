@@ -522,6 +522,17 @@ body {
     color: #F5F9FC;
 }
 
+.food-intro-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.food-intro-title {
+    min-width: 0;
+}
+
 .food-eyebrow {
     color: var(--secondary-color);
     font-size: 0.75rem;
@@ -536,9 +547,67 @@ body {
     font-size: clamp(1.7rem, 6vw, 2.25rem);
 }
 
+.add-food-toggle {
+    display: grid;
+    flex: 0 0 46px;
+    width: 46px;
+    height: 46px;
+    margin-top: 2px;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    background: rgba(245, 249, 252, 0.16);
+    color: #fff;
+    font: inherit;
+    font-size: 1.8rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.add-food-toggle:hover {
+    background: rgba(245, 249, 252, 0.28);
+}
+
+.add-food-toggle:focus-visible {
+    outline: 3px solid var(--primary-color);
+    outline-offset: 3px;
+}
+
 .food-intro > p:last-child {
     color: rgba(245, 249, 252, 0.82);
     font-size: 0.95rem;
+}
+
+.food-region-navigation {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+    overflow-x: auto;
+    padding: 2px 2px 6px;
+}
+
+.food-region-tab {
+    flex: 1 0 auto;
+    min-height: 44px;
+    padding: 8px 18px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 999px;
+    background: rgba(245, 249, 252, 0.12);
+    color: #F5F9FC;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.food-region-tab.is-active {
+    border-color: #F5F9FC;
+    background: #F5F9FC;
+    color: var(--deep-color);
+}
+
+.food-region-tab:focus-visible {
+    outline: 3px solid var(--primary-color);
+    outline-offset: 3px;
 }
 
 .food-search {
@@ -582,6 +651,10 @@ body {
     border: 1px solid rgba(255,255,255,0.3);
     border-radius: 16px;
     background: rgba(245,249,252,0.1);
+}
+
+.add-food-status:empty {
+    display: none;
 }
 
 .add-food-form label {
@@ -657,6 +730,36 @@ body {
     margin-top: 7px;
     color: rgba(245,249,252,0.88);
     font-size: 0.82rem;
+}
+
+.food-add-dialog .add-food-form {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+.food-add-dialog .add-food-form label {
+    color: var(--deep-color);
+}
+
+.food-add-dialog .add-food-status:empty {
+    display: none;
+}
+
+.food-add-dialog .add-food-status {
+    color: #395064;
+}
+
+.food-add-success:empty {
+    display: none;
+}
+
+.food-add-success {
+    margin: 0 0 16px;
+    color: rgba(245, 249, 252, 0.92);
+    font-size: 0.9rem;
+    text-align: center;
 }
 
 .custom-food-card {
@@ -1371,6 +1474,7 @@ body {
     font-size: 0.92rem;
     color: #003EF1;
     opacity: 0.75;
+    white-space: pre-line;
 }
 
 .day-info-card {

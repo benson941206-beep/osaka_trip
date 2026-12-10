@@ -40,10 +40,22 @@
     <section class="food-page page-panel" id="food-page" aria-labelledby="food-title" hidden>
         <div class="food-content">
             <header class="food-intro">
-                <p class="food-eyebrow">KANSAI FOOD GUIDE</p>
-                <h2 id="food-title">關西推薦美食</h2>
+                <div class="food-intro-heading">
+                    <div class="food-intro-title">
+                        <p class="food-eyebrow">KANSAI FOOD GUIDE</p>
+                        <h2 id="food-title">關西推薦美食</h2>
+                    </div>
+                    <button id="toggle-add-food" class="add-food-toggle" type="button" aria-label="新增 Google Maps 推薦" aria-expanded="false" aria-controls="add-food-form">+</button>
+                </div>
                 <p>從大阪的熱鬧街頭到京都的茶香，挑幾道經典美味，為旅程補充元氣。</p>
             </header>
+
+            <nav class="food-region-navigation" aria-label="依地區瀏覽推薦美食">
+                <button class="food-region-tab is-active" type="button" data-food-city="all" aria-pressed="true">全部</button>
+                <button class="food-region-tab" type="button" data-food-city="osaka" aria-pressed="false">大阪</button>
+                <button class="food-region-tab" type="button" data-food-city="kyoto" aria-pressed="false">京都</button>
+                <button class="food-region-tab" type="button" data-food-city="nara" aria-pressed="false">奈良</button>
+            </nav>
 
             <div class="food-search">
                 <label for="food-search-input">搜尋推薦美食</label>
@@ -51,23 +63,7 @@
                 <p id="food-search-status" class="food-search-status" role="status" aria-live="polite"></p>
             </div>
 
-            <form id="add-food-form" class="add-food-form">
-                <label for="add-food-link">新增 Google Maps 推薦</label>
-                <div class="add-food-fields">
-                    <input id="add-food-link" type="url" placeholder="貼上 Google Maps 連結" required>
-                    <button id="detect-food-link" type="button">辨識店家</button>
-                </div>
-                <div class="add-food-details">
-                    <label for="add-food-name">店名</label>
-                    <input id="add-food-name" type="text" placeholder="辨識後可自動填入">
-                    <label for="add-food-location">地點</label>
-                    <input id="add-food-location" type="text" placeholder="例如：京都・四條">
-                    <label for="add-food-description">介紹</label>
-                    <textarea id="add-food-description" rows="3" placeholder="店家特色、推薦餐點或旅遊備註"></textarea>
-                </div>
-                <button class="add-food-submit" type="submit">新增推薦</button>
-                <p id="add-food-status" class="add-food-status" role="status" aria-live="polite"></p>
-            </form>
+            <p id="add-food-success" class="food-add-success" role="status" aria-live="polite"></p>
 
             <div class="food-list">
                 <article class="food-card" data-search="抹茶 綠茶 茶飲">
@@ -161,7 +157,7 @@
                         <p class="food-location">奈良・奈良公園</p>
                         <h3>中谷堂（艾草紅豆麻糬）</h3>
                         <p>以超高速現場「高速搗麻糬」表演聞名。剛做好的艾草紅豆麻糬外皮軟Q不黏牙，內餡甜而不膩。</p>
-                        <a class="food-map-link" href=https://maps.app.goo.gl/zf8tJ4dspw2ZW2t69" target="_blank" rel="noopener noreferrer">查看地圖 <span aria-hidden="true">↗</span></a>
+                        <a class="food-map-link" href="https://maps.app.goo.gl/zf8tJ4dspw2ZW2t69" target="_blank" rel="noopener noreferrer">查看地圖 <span aria-hidden="true">↗</span></a>
                     </div>
                 </article>
                 <article class="food-card" data-search="布丁 甜點 奶酪 卡士達 大和茶 酒味 伴手禮">
@@ -170,7 +166,7 @@
                         <p class="food-location">奈良・奈良公園</p>
                         <h3>大佛布丁本鋪</h3>
                         <p>奈良超人氣招牌甜點，口感極度綿密細緻。經典原味卡士達、奈良在地「大和茶」口味、以及當地酒香口味都很受歡迎。吃完後印有可愛大佛圖案的玻璃瓶還可以洗乾淨留作紀念。</p>
-                        <a class="food-map-link" href=https://maps.app.goo.gl/spceNsqeuaLbCeRb7" target="_blank" rel="noopener noreferrer">查看地圖 <span aria-hidden="true">↗</span></a>
+                        <a class="food-map-link" href="https://maps.app.goo.gl/spceNsqeuaLbCeRb7" target="_blank" rel="noopener noreferrer">查看地圖 <span aria-hidden="true">↗</span></a>
                     </div>
                 </article>
                 <article class="food-card" data-search="螃蟹 蟹 蟹料理 雪蟹 吃到飽 海鮮 日式料理">
@@ -179,7 +175,7 @@
                         <p class="food-location">大阪・道頓堀</p>
                         <h3>かに源 道頓堀店 KANIGEN DOTONBORI</h3>
                         <p>參考價位：雪蟹吃到飽方案約 5,980 日圓起</p>
-                        <a class="food-map-link" href=https://maps.app.goo.gl/FEyaJUYtvsgrDSpf6" target="_blank" rel="noopener noreferrer">查看地圖 <span aria-hidden="true">↗</span></a>
+                        <a class="food-map-link" href="https://maps.app.goo.gl/FEyaJUYtvsgrDSpf6" target="_blank" rel="noopener noreferrer">查看地圖 <span aria-hidden="true">↗</span></a>
                     </div>
                 </article>
                 <article class="food-card" data-search="螃蟹 蟹 蟹料理 雪蟹 帝王蟹 塔拉巴蟹 吃到飽 海鮮 飲放題">
@@ -188,7 +184,7 @@
                         <p class="food-location">大阪・梅田</p>
                         <h3>大阪 かに蔵 梅田店</h3>
                         <p>本雪蟹 8,000 円、大本雪蟹 10,000 円、帝王蟹（タラバガニ）16,000 円，全部含稅。想喝酒的話可以加購飲放題。</p>
-                        <a class="food-map-link" href=https://maps.app.goo.gl/ewMcZLEC76cUL6rX9" target="_blank" rel="noopener noreferrer">查看地圖 <span aria-hidden="true">↗</span></a>
+                        <a class="food-map-link" href="https://maps.app.goo.gl/ewMcZLEC76cUL6rX9" target="_blank" rel="noopener noreferrer">查看地圖 <span aria-hidden="true">↗</span></a>
                     </div>
                 </article>
                 <article class="food-card" data-search="螃蟹 蟹 蟹料理 雪蟹 松葉蟹 帝王蟹 吃到飽 海鮮 和牛 壽喜燒 火鍋 壽司">
@@ -198,7 +194,7 @@
                         <h3>大阪 かに銀 難波店</h3>
                         <p>• 鄰近難波站，提供塔拉巴蟹（帝王蟹）、本松葉蟹、紅雪蟹吃到飽，亮點是除了螃蟹與壽司，還能無限量享用頂級黑毛和牛壽喜燒與涮涮鍋，CP值極高。
 • 參考價位：約 10,000 日圓起</p>
-                        <a class="food-map-link" href=https://maps.app.goo.gl/8WWbfBKXLnpkUqse7" target="_blank" rel="noopener noreferrer">查看地圖 <span aria-hidden="true">↗</span></a>
+                        <a class="food-map-link" href="https://maps.app.goo.gl/8WWbfBKXLnpkUqse7" target="_blank" rel="noopener noreferrer">查看地圖 <span aria-hidden="true">↗</span></a>
                     </div>
                 </article>
                 <article class="food-card" data-search="螃蟹 蟹 蟹料理 雪蟹 鮪魚 龍蝦 海鮮 和牛 壽司 壽喜燒 吃到飽">
@@ -207,7 +203,7 @@
                         <p class="food-location">大阪・心齋橋</p>
                         <h3>蟹 寿司 すき焼き 神戸牛 牛丸 心斎橋</h3>
                         <p>提供雪蟹、大托羅（鮪魚腹肉）以及龍蝦等豪華組合的吃到飽，結合水煮蟹、螃蟹涮涮鍋與和牛料理。</p>
-                        <a class="food-map-link" href=https://maps.app.goo.gl/1UWcbAgKAE4dSYe48" target="_blank" rel="noopener noreferrer">查看地圖 <span aria-hidden="true">↗</span></a>
+                        <a class="food-map-link" href="https://maps.app.goo.gl/1UWcbAgKAE4dSYe48" target="_blank" rel="noopener noreferrer">查看地圖 <span aria-hidden="true">↗</span></a>
                     </div>
                 </article>
                 
@@ -306,6 +302,35 @@
             <ul id="expense-list" class="expense-list"></ul>
         </div>
     </section>
+
+    <div id="add-food-overlay" class="shopping-list-overlay food-add-overlay" hidden>
+        <section class="shopping-list-dialog food-add-dialog" role="dialog" aria-modal="true" aria-labelledby="add-food-modal-title">
+            <header class="shopping-list-header">
+                <div>
+                    <p class="shopping-list-eyebrow">KANSAI FOOD GUIDE</p>
+                    <h2 id="add-food-modal-title">新增推薦美食</h2>
+                </div>
+                <button id="close-add-food" class="shopping-list-close" type="button" aria-label="關閉新增推薦">×</button>
+            </header>
+            <form id="add-food-form" class="add-food-form">
+                <label for="add-food-link">Google Maps 連結</label>
+                <div class="add-food-fields">
+                    <input id="add-food-link" type="url" placeholder="貼上 Google Maps 連結" required>
+                    <button id="detect-food-link" type="button">辨識店家</button>
+                </div>
+                <div class="add-food-details">
+                    <label for="add-food-name">店名</label>
+                    <input id="add-food-name" type="text" placeholder="辨識後可自動填入">
+                    <label for="add-food-location">地點</label>
+                    <input id="add-food-location" type="text" placeholder="例如：京都・四條">
+                    <label for="add-food-description">介紹</label>
+                    <textarea id="add-food-description" rows="3" placeholder="店家特色、推薦餐點或旅遊備註"></textarea>
+                </div>
+                <button class="add-food-submit" type="submit">新增推薦</button>
+                <p id="add-food-status" class="add-food-status" role="status" aria-live="polite"></p>
+            </form>
+        </section>
+    </div>
 
     <div id="shopping-list-overlay" class="shopping-list-overlay" hidden>
         <section class="shopping-list-dialog" role="dialog" aria-modal="true" aria-labelledby="shopping-list-title">
